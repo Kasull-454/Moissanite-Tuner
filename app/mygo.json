@@ -1,0 +1,14 @@
+{
+  "name": "Moissanite Tuner",
+  "slug": "moissanite-tuner",
+  "identifier": "dev.moissanite.tuner",
+  "version": "0.0.1",
+  "out": "build",
+  "icon": "assets/icons/icon.png",
+  "linux": {
+    "comment": "Regolazioni e script del sistema",
+    "categories": ["Settings", "System"],
+    "webview": false,
+    "command": "moissanite-tuner"
+  }
+}

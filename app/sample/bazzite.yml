@@ -1,0 +1,882 @@
+# Voci di prova copiate dal Bazzite Portal (ublue-os/bazzite, Apache-2.0):
+# system_files/desktop/shared/usr/share/yafti/yafti.yml
+# Titoli, descrizioni e opzioni sono quelli originali; ogni script è sostituito da
+# un messaggio. Le opzioni scrivono la scelta in /tmp/moissanite-tuner-demo, e lo
+# script di stato la rilegge, così si vede lo stato cambiare.
+title: Moissanite Tuner (prova)
+screens:
+- title: Welcome!
+  description: Get to know Bazzite
+  actions:
+  - id: bazzite-documentation
+    title: Read the Bazzite Docs
+    description: New to Bazzite or Linux? Check out our helpful documentation. An offline version can be accessed by searching for ‘Documentation’ in your app menu.
+    script: echo '[prova] Read the Bazzite Docs'; echo; read -r -p 'Invio per chiudere' _
+  - id: bazaar
+    title: Browse your Bazaar
+    description: Your software store! Check out our curated selection for apps like Discord, Heroic Games Launcher, or Viper.
+    script: echo '[prova] Browse your Bazaar'; echo; read -r -p 'Invio per chiudere' _
+  - id: bazzite-discord
+    title: Get help through Discord
+    description: Enter our official server for Bazzite user tech support. Bring your system logs!
+    script: echo '[prova] Get help through Discord'; echo; read -r -p 'Invio per chiudere' _
+  - id: bazzite-discourse
+    title: See our announcements in Discourse
+    description: Our forum posts for the latest breaking news on Bazzite!
+    script: echo '[prova] See our announcements in Discourse'; echo; read -r -p 'Invio per chiudere' _
+  - id: reddit
+    title: Join the official community on Reddit
+    description: Start a conversation, ask questions, or show off your Bazzite build!
+    script: echo '[prova] Join the official community on Reddit'; echo; read -r -p 'Invio per chiudere' _
+- title: Install Applications
+  description: Get and configure software
+  actions:
+  - id: android-platform-tools
+    title: Android Platform Tools
+    description: Command-line tools for interfacing with the Android operating system — intalled using Brew.
+    script: echo '[prova] Android Platform Tools'; echo; read -r -p 'Invio per chiudere' _
+  - id: antigravity-linux
+    title: Antigravity
+    description: AI-powered IDE from Google — installed using Brew.
+    script: echo '[prova] Antigravity'; echo; read -r -p 'Invio per chiudere' _
+  - id: asus
+    title: asusctl & ROG Control Center
+    description: Utilities for management of ASUS hardware.
+    status_script: cat /tmp/moissanite-tuner-demo/asus 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install asusctl & ROG Control Center - Intended for ASUS Laptops
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/asus; echo ''[prova] asusctl & ROG Control Center: Install asusctl & ROG Control Center - Intended for ASUS Laptops''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall asusctl & ROG Control Center
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/asus; echo ''[prova] asusctl & ROG Control Center: Uninstall asusctl & ROG Control Center''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: bazzite-cli
+    title: Bazzite CLI
+    description: Setup a Bluefin-style command-line interface (CLI) experience with various utilities.
+    options:
+    - id: enable
+      label: Enable Bazzite CLI
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/bazzite-cli; echo ''[prova] Bazzite CLI: Enable Bazzite CLI''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Bazzite CLI
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/bazzite-cli; echo ''[prova] Bazzite CLI: Disable Bazzite CLI''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: boxtron
+    title: Boxtron
+    description: Steam Play compatibility tool for running DOS games with native Linux DOSBox — installed using Distrobox.
+    status_script: cat /tmp/moissanite-tuner-demo/boxtron 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install Boxtron
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/boxtron; echo ''[prova] Boxtron: Install Boxtron''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall Boxtron
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/boxtron; echo ''[prova] Boxtron: Uninstall Boxtron''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: coolercontrol
+    title: CoolerControl
+    description: Software center for surveying sensors and setting up thermal profiles.
+    status_script: cat /tmp/moissanite-tuner-demo/coolercontrol 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install CoolerControl
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/coolercontrol; echo ''[prova] CoolerControl: Install CoolerControl''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall CoolerControl
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/coolercontrol; echo ''[prova] CoolerControl: Uninstall CoolerControl''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: davinci-resolve
+    title: DaVinci Resolve
+    description: Cinema production non-linear editor (NLE) from Blackmagic Design — installed using davincibox.
+    status_script: cat /tmp/moissanite-tuner-demo/davinci-resolve 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install/Upgrade DaVinci Resolve
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/davinci-resolve; echo ''[prova] DaVinci Resolve: Install/Upgrade DaVinci Resolve''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall DaVinci Resolve
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/davinci-resolve; echo ''[prova] DaVinci Resolve: Uninstall DaVinci Resolve''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: decky-loader
+    title: Decky Loader
+    description: Plugin loader for Steam, created for Steam Deck.
+    status_script: cat /tmp/moissanite-tuner-demo/decky-loader 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install Decky
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/decky-loader; echo ''[prova] Decky Loader: Install Decky''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: install-prerelease
+      label: Install Decky Prerelease
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install-prerelease > /tmp/moissanite-tuner-demo/decky-loader; echo ''[prova] Decky Loader: Install Decky Prerelease''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall Decky
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/decky-loader; echo ''[prova] Decky Loader: Uninstall Decky''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: decky-bazzite-buddy
+    title: Decky Plugin — Bazzite Buddy
+    description: Enables viewing Bazzite version changes in the dedicated Game Mode.
+    status_script: cat /tmp/moissanite-tuner-demo/decky-bazzite-buddy 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install Bazzite Buddy Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/decky-bazzite-buddy; echo ''[prova] Decky Plugin — Bazzite Buddy: Install Bazzite Buddy Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall Bazzite Buddy Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/decky-bazzite-buddy; echo ''[prova] Decky Plugin — Bazzite Buddy: Uninstall Bazzite Buddy Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: decky-lossless-scaling
+    title: Decky Plugin — Lossless Scaling
+    description: Streamlines configuration of Lossless Scaling frame generation.
+    status_script: cat /tmp/moissanite-tuner-demo/decky-lossless-scaling 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install Lossless Scaling Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/decky-lossless-scaling; echo ''[prova] Decky Plugin — Lossless Scaling: Install Lossless Scaling Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall Lossless Scaling Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/decky-lossless-scaling; echo ''[prova] Decky Plugin — Lossless Scaling: Uninstall Lossless Scaling Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: decky-framegen
+    title: Decky Plugin — OptiScaler
+    description: Sets up OptiScaler for any Steam game, a tool for managing integrated upscaling and frame generation.
+    status_script: cat /tmp/moissanite-tuner-demo/decky-framegen 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install OptiScaler Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/decky-framegen; echo ''[prova] Decky Plugin — OptiScaler: Install OptiScaler Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall OptiScaler Plugin
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/decky-framegen; echo ''[prova] Decky Plugin — OptiScaler: Uninstall OptiScaler Plugin''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: emudeck
+    title: EmuDeck
+    description: Curated setup for video game emulation, created for Steam Deck.
+    status_script: cat /tmp/moissanite-tuner-demo/emudeck 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install EmuDeck
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/emudeck; echo ''[prova] EmuDeck: Install EmuDeck''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall EmuDeck
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/emudeck; echo ''[prova] EmuDeck: Uninstall EmuDeck''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: jetbrains-toolbox-linux
+    title: JetBrains Toolbox
+    description: Utility for managing IDE installs from JetBrains — installed using Brew.
+    script: echo '[prova] JetBrains Toolbox'; echo; read -r -p 'Invio per chiudere' _
+  - id: lm-studio-linux
+    title: LM Studio
+    description: Suite for locally utilizing large language models (LLMs) — installed using Brew.
+    script: echo '[prova] LM Studio'; echo; read -r -p 'Invio per chiudere' _
+  - id: lsfg-vk v2
+    title: Lossless Scaling — Vulkan Layer v2
+    description: Install «lsfg-vk v2», the adapter for Lossless Scaling frame generation on Linux.
+    status_script: cat /tmp/moissanite-tuner-demo/lsfg-vk_v2 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install «lsfg-vk v2»
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/lsfg-vk_v2; echo ''[prova] Lossless Scaling — Vulkan Layer v2: Install «lsfg-vk v2»''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall «lsfg-vk v2»
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/lsfg-vk_v2; echo ''[prova] Lossless Scaling — Vulkan Layer v2: Uninstall «lsfg-vk v2»''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: openrazer
+    title: OpenRazer
+    description: Community-led Linux support software for Razer gaming hardware.
+    status_script: cat /tmp/moissanite-tuner-demo/openrazer 2>/dev/null || echo uninstall
+    options:
+    - id: install-razer-genie
+      label: Install with Razer Genie
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install-razer-genie > /tmp/moissanite-tuner-demo/openrazer; echo ''[prova] OpenRazer: Install with Razer Genie''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: install-polychromatic
+      label: Install with Polychromatic
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install-polychromatic > /tmp/moissanite-tuner-demo/openrazer; echo ''[prova] OpenRazer: Install with Polychromatic''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: install
+      label: Install without Frontend
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/openrazer; echo ''[prova] OpenRazer: Install without Frontend''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall All
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/openrazer; echo ''[prova] OpenRazer: Uninstall All''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: openrgb
+    title: OpenRGB
+    description: Vendor agnostic, open source RGB lighting control.
+    status_script: cat /tmp/moissanite-tuner-demo/openrgb 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install OpenRGB
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/openrgb; echo ''[prova] OpenRGB: Install OpenRGB''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall OpenRGB
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/openrgb; echo ''[prova] OpenRGB: Uninstall OpenRGB''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: opentabletdriver
+    title: OpenTabletDriver
+    description: Open source, configurable, and highly compatible drawing tablet driver.
+    status_script: cat /tmp/moissanite-tuner-demo/opentabletdriver 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install OpenTabletDriver
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/opentabletdriver; echo ''[prova] OpenTabletDriver: Install OpenTabletDriver''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall OpenTabletDriver
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/opentabletdriver; echo ''[prova] OpenTabletDriver: Uninstall OpenTabletDriver''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: proton-plus
+    title: Proton Plus
+    description: ProtonPlus helps you install, update, remove, and organize compatibility tools used by Steam and other Linux game launchers.
+    status_script: cat /tmp/moissanite-tuner-demo/proton-plus 2>/dev/null || echo add-to-steam
+    options:
+    - id: install
+      label: Install Proton Plus
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/proton-plus; echo ''[prova] Proton Plus: Install Proton Plus''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: add-to-steam
+      label: Add Proton Plus to Steam Big Picture
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo add-to-steam > /tmp/moissanite-tuner-demo/proton-plus; echo ''[prova] Proton Plus: Add Proton Plus to Steam Big Picture''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: resilio-sync
+    title: Resilio Sync
+    description: File synchronization utility powered by BitTorrent.
+    status_script: cat /tmp/moissanite-tuner-demo/resilio-sync 2>/dev/null || echo 'Uninstall Resilio Sync'
+    options:
+    - id: install
+      label: Install Resilio Sync
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/resilio-sync; echo ''[prova] Resilio Sync: Install Resilio Sync''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: Uninstall Resilio Sync
+      label: Uninstall
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo ''Uninstall Resilio Sync'' > /tmp/moissanite-tuner-demo/resilio-sync; echo ''[prova] Resilio Sync: Uninstall''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: steamcmd
+    title: SteamCMD
+    description: Command-line version of the Steam client, primarily for dedicated game servers.
+    status_script: cat /tmp/moissanite-tuner-demo/steamcmd 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install SteamCMD
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/steamcmd; echo ''[prova] SteamCMD: Install SteamCMD''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall SteamCMD
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/steamcmd; echo ''[prova] SteamCMD: Uninstall SteamCMD''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: punktfunk
+    title: Punktfunk
+    description: Self-hosted, fully featured game streaming app. Includes support for Pyrowave, VRR, custom scripting, full compatibility with game mode, companion apps for PC and Phones, Virtual Displays, and fully self contained updates.
+    status_script: cat /tmp/moissanite-tuner-demo/punktfunk 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/punktfunk; echo ''[prova] Punktfunk: Install''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/punktfunk; echo ''[prova] Punktfunk: Uninstall''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: sunshine
+    title: Sunshine
+    description: Self-hosted video game streaming host for Moonlight. Desktop users are encouraged to use the Flatpak version, while Deck users may wish to choose Sunshine - Brew to enable streaming from game mode.
+    status_script: cat /tmp/moissanite-tuner-demo/sunshine 2>/dev/null || echo vmon
+    options:
+    - id: enable
+      label: Enable Sunshine (Flatpak)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Enable Sunshine (Flatpak)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: enable-brew
+      label: Enable Sunshine - Brew (for deck users)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable-brew > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Enable Sunshine - Brew (for deck users)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: update
+      label: Update Sunshine
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo update > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Update Sunshine''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Sunshine Service
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Disable Sunshine Service''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall Sunshine
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Uninstall Sunshine''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: portal
+      label: Open Sunshine Management Portal
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo portal > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Open Sunshine Management Portal''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: vmon
+      label: Setup Virtual Monitor
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo vmon > /tmp/moissanite-tuner-demo/sunshine; echo ''[prova] Sunshine: Setup Virtual Monitor''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: visual-studio-code-linux
+    title: Visual Studio Code
+    description: Open source code editor and debugger from Microsoft — installed using Brew.
+    script: echo '[prova] Visual Studio Code'; echo; read -r -p 'Invio per chiudere' _
+  - id: vscodium-linux
+    title: VSCodium
+    description: Strictly open source community edition of Visual Studio Code — installed using Brew.
+    script: echo '[prova] VSCodium'; echo; read -r -p 'Invio per chiudere' _
+  - id: waydroid
+    title: Waydroid
+    description: Android system in a container, for app compatibility on Linux.
+    options:
+    - id: init
+      label: Initialize
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo init > /tmp/moissanite-tuner-demo/waydroid; echo ''[prova] Waydroid: Initialize''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: configure
+      label: Configure
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo configure > /tmp/moissanite-tuner-demo/waydroid; echo ''[prova] Waydroid: Configure''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: gpu
+      label: Select GPU
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo gpu > /tmp/moissanite-tuner-demo/waydroid; echo ''[prova] Waydroid: Select GPU''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: reset
+      label: Reset
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo reset > /tmp/moissanite-tuner-demo/waydroid; echo ''[prova] Waydroid: Reset''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: helper
+      label: Install Helper
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo helper > /tmp/moissanite-tuner-demo/waydroid; echo ''[prova] Waydroid: Install Helper''; echo; read -r -p ''Invio per chiudere'' _'
+- title: Get Media Apps
+  description: Configure streaming services
+  actions:
+  - id: amazon-luna
+    title: Amazon Luna
+    description: Cloud gaming service from Amazon.
+    script: echo '[prova] Amazon Luna'; echo; read -r -p 'Invio per chiudere' _
+  - id: amazon-prime-video
+    title: Amazon Prime Video
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] Amazon Prime Video'; echo; read -r -p 'Invio per chiudere' _
+  - id: apple-tv
+    title: Apple TV
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] Apple TV'; echo; read -r -p 'Invio per chiudere' _
+  - id: crunchyroll
+    title: Crunchyroll
+    description: Subscription service centered on Japanese animation on demand.
+    script: echo '[prova] Crunchyroll'; echo; read -r -p 'Invio per chiudere' _
+  - id: curiosity-stream
+    title: Curiosity Stream
+    description: Subscription service for non-fiction content on demand.
+    script: echo '[prova] Curiosity Stream'; echo; read -r -p 'Invio per chiudere' _
+  - id: disney-plus
+    title: Disney Plus
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] Disney Plus'; echo; read -r -p 'Invio per chiudere' _
+  - id: hbo-max
+    title: HBO Max
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] HBO Max'; echo; read -r -p 'Invio per chiudere' _
+  - id: hulu
+    title: Hulu
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] Hulu'; echo; read -r -p 'Invio per chiudere' _
+  - id: jellyfin
+    title: Jellyfin
+    description: Free (as in ‘freedom’) client for self-hosted media.
+    script: echo '[prova] Jellyfin'; echo; read -r -p 'Invio per chiudere' _
+  - id: netflix
+    title: Netflix
+    description: Popular subscription service for entertainment on demand.
+    script: echo '[prova] Netflix'; echo; read -r -p 'Invio per chiudere' _
+  - id: paramount-plus
+    title: Paramount Plus
+    description: Subscription service for entertainment on demand.
+    script: echo '[prova] Paramount Plus'; echo; read -r -p 'Invio per chiudere' _
+  - id: peacock
+    title: Peacock
+    description: Subscription service for entertainment on demand from NBCUniversal.
+    script: echo '[prova] Peacock'; echo; read -r -p 'Invio per chiudere' _
+  - id: plex-htpc
+    title: Plex HTPC
+    description: Client for video on demand or self-hosted media.
+    script: echo '[prova] Plex HTPC'; echo; read -r -p 'Invio per chiudere' _
+  - id: sling-tv
+    title: Sling TV
+    description: Service for streaming live television programming.
+    script: echo '[prova] Sling TV'; echo; read -r -p 'Invio per chiudere' _
+  - id: spotify
+    title: Spotify
+    description: Popular music streaming service.
+    script: echo '[prova] Spotify'; echo; read -r -p 'Invio per chiudere' _
+  - id: vimeo
+    title: Vimeo
+    description: Service for sharing video, live or on demand.
+    script: echo '[prova] Vimeo'; echo; read -r -p 'Invio per chiudere' _
+  - id: xbox-cloud-gaming
+    title: Xbox Cloud Gaming
+    description: Cloud gaming service from Microsoft.
+    script: echo '[prova] Xbox Cloud Gaming'; echo; read -r -p 'Invio per chiudere' _
+  - id: youtube
+    title: YouTube
+    description: Popular platform for sharing video, live or on demand.
+    script: echo '[prova] YouTube'; echo; read -r -p 'Invio per chiudere' _
+  - id: youtube-music
+    title: YouTube Music
+    description: Streaming service for music.
+    script: echo '[prova] YouTube Music'; echo; read -r -p 'Invio per chiudere' _
+  - id: youtube-tv
+    title: YouTube TV
+    description: Subscription service for streaming live television programming.
+    script: echo '[prova] YouTube TV'; echo; read -r -p 'Invio per chiudere' _
+- title: Manage Bazzite
+  description: System management and configuration
+  actions:
+  - id: update-bazzite
+    title: Update your system
+    description: Update Bazzite, Flatpak apps, and more.
+    options:
+    - id: Launch Bazzite Updater
+      label: Update Now
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo ''Launch Bazzite Updater'' > /tmp/moissanite-tuner-demo/update-bazzite; echo ''[prova] Update your system: Update Now''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: Game Mode Shortcut
+      label: Add Bazzite Updater to Steam Big Picture
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo ''Game Mode Shortcut'' > /tmp/moissanite-tuner-demo/update-bazzite; echo ''[prova] Update your system: Add Bazzite Updater to Steam Big Picture''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: rebase-bazzite-stable
+    title: Move to the stable update track
+    description: Rebase your system to the «stable» Bazzite image tag.
+    script: echo '[prova] Move to the stable update track'; echo; read -r -p 'Invio per chiudere' _
+  - id: rebase-bazzite-testing
+    title: Move to the testing update track
+    description: Rebase your system to the «testing» Bazzite image tag.
+    script: echo '[prova] Move to the testing update track'; echo; read -r -p 'Invio per chiudere' _
+  - id: reset-bazzite
+    title: Shed system software layers
+    description: Reset «rpm-ostree» layers back to the default state, removing added packages. Will not touch user data.
+    script: echo '[prova] Shed system software layers'; echo; read -r -p 'Invio per chiudere' _
+  - id: cancel-pending-deployment
+    title: Cancel pending deployment
+    description: Remove the next image deployment, halting all updates or layering changes pending reboot.
+    script: echo '[prova] Cancel pending deployment'; echo; read -r -p 'Invio per chiudere' _
+  - id: verify-image
+    title: Move to a ‘verified’ image
+    description: Detect if you are on an ‘unverified’ image of Bazzite and then, if applicable, move you to a signed one.
+    script: echo '[prova] Move to a ‘verified’ image'; echo; read -r -p 'Invio per chiudere' _
+  - id: check-anticheat
+    title: Check Anti-Cheat
+    description: Use our built in tool to check your systems readiness to play EACv2 games on Bazzite.
+    script: echo '[prova] Check Anti-Cheat'; echo; read -r -p 'Invio per chiudere' _
+  - id: wake-on-lan
+    title: Enable Wake-on-LAN functionality
+    description: Toggle ‘magic packet’ detection for your LAN adapter, allowing remote powering on of your device.
+    status_script: cat /tmp/moissanite-tuner-demo/wake-on-lan 2>/dev/null || echo force-enable
+    options:
+    - id: enable
+      label: Enable Wake-on-LAN
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/wake-on-lan; echo ''[prova] Enable Wake-on-LAN functionality: Enable Wake-on-LAN''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Wake-on-LAN
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/wake-on-lan; echo ''[prova] Enable Wake-on-LAN functionality: Disable Wake-on-LAN''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: force-enable
+      label: Force Enable Wake-on-LAN
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo force-enable > /tmp/moissanite-tuner-demo/wake-on-lan; echo ''[prova] Enable Wake-on-LAN functionality: Force Enable Wake-on-LAN''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: cec-sleep-standby
+    title: Enable CEC sleep synchronization
+    description: Toggle setting your television to standby on system sleep via HDMI-CEC. Requires CEC-compatible hardware, or a dedicated adapter.
+    status_script: cat /tmp/moissanite-tuner-demo/cec-sleep-standby 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable HDMI-CEC Standby on System Sleep
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/cec-sleep-standby; echo ''[prova] Enable CEC sleep synchronization: Enable HDMI-CEC Standby on System Sleep''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable HDMI-CEC Standby on System Sleep
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/cec-sleep-standby; echo ''[prova] Enable CEC sleep synchronization: Disable HDMI-CEC Standby on System Sleep''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: tailscale
+    title: Enable Tailscale
+    description: Toggle the Tailscale service for mesh VPN support.
+    status_script: cat /tmp/moissanite-tuner-demo/tailscale 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Tailscale
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/tailscale; echo ''[prova] Enable Tailscale: Enable Tailscale''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Tailscale
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/tailscale; echo ''[prova] Enable Tailscale: Disable Tailscale''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: cockpit
+    title: Enable Cockpit
+    description: Toggle the Cockpit web interface service, for centralized system management from a browser.
+    status_script: cat /tmp/moissanite-tuner-demo/cockpit 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Cockpit
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/cockpit; echo ''[prova] Enable Cockpit: Enable Cockpit''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Cockpit
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/cockpit; echo ''[prova] Enable Cockpit: Disable Cockpit''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: ssh-service
+    title: Enable SSH remote access
+    description: Enable SSH remote access on every boot, disable it, or just start it until restart.
+    status_script: cat /tmp/moissanite-tuner-demo/ssh-service 2>/dev/null || echo start
+    options:
+    - id: enable
+      label: Enable SSH Access
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/ssh-service; echo ''[prova] Enable SSH remote access: Enable SSH Access''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable SSH Access
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/ssh-service; echo ''[prova] Enable SSH remote access: Disable SSH Access''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: start
+      label: Start until restart
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo start > /tmp/moissanite-tuner-demo/ssh-service; echo ''[prova] Enable SSH remote access: Start until restart''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: hide-grub
+    title: Manage GRUB menu visibility
+    description: Configure if the GRUB menu should appear during the system boot sequence.
+    options:
+    - id: hide
+      label: Hide After Successful Boot
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo hide > /tmp/moissanite-tuner-demo/hide-grub; echo ''[prova] Manage GRUB menu visibility: Hide After Successful Boot''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: unhide
+      label: Hide, Except in Dual-Booting
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo unhide > /tmp/moissanite-tuner-demo/hide-grub; echo ''[prova] Manage GRUB menu visibility: Hide, Except in Dual-Booting''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: show
+      label: Always Show GRUB
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo show > /tmp/moissanite-tuner-demo/hide-grub; echo ''[prova] Manage GRUB menu visibility: Always Show GRUB''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: grub-timeout
+    title: Configure GRUB menu timeout
+    description: Set how long GRUB should wait before booting the default entry. This will regenerate the GRUB configuration file.
+    options:
+    - id: no-timeout
+      label: No Timeout
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo no-timeout > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: No Timeout''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: instant
+      label: Skip Menu (Press F8 or hold Shift to show GRUB)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo instant > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Skip Menu (Press F8 or hold Shift to show GRUB)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: 1-second
+      label: Timeout After 1 Second
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo 1-second > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Timeout After 1 Second''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: 3-seconds
+      label: Timeout After 3 Seconds
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo 3-seconds > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Timeout After 3 Seconds''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: 5-seconds
+      label: Timeout After 5 Seconds
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo 5-seconds > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Timeout After 5 Seconds''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: 10-seconds
+      label: Timeout After 10 Seconds
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo 10-seconds > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Timeout After 10 Seconds''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: custom
+      label: Wait a Custom Amount
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo custom > /tmp/moissanite-tuner-demo/grub-timeout; echo ''[prova] Configure GRUB menu timeout: Wait a Custom Amount''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: Reboot to UEFI
+    title: Reboot to UEFI firmware settings
+    description: Reboot directly to your platform's UEFI options — useful for changing boot priority, or other settings.
+    script: echo '[prova] Reboot to UEFI firmware settings'; echo; read -r -p 'Invio per chiudere' _
+- title: Tweak Systems
+  description: System adjustments and tools
+  actions:
+  - id: add-input-group
+    title: Add «input» to your user groups
+    description: Required by certain game controller drivers.
+    status_script: cat /tmp/moissanite-tuner-demo/add-input-group 2>/dev/null || echo remove
+    options:
+    - id: add
+      label: Add User to «input» Group
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo add > /tmp/moissanite-tuner-demo/add-input-group; echo ''[prova] Add «input» to your user groups: Add User to «input» Group''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: remove
+      label: Remove User from «input» Group
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo remove > /tmp/moissanite-tuner-demo/add-input-group; echo ''[prova] Add «input» to your user groups: Remove User from «input» Group''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: boot-to-windows
+    title: Boot to Windows from Steam
+    description: Add a shortcut in Steam for automated booting into Windows — could be handy in setups with a dual-boot.
+    script: echo '[prova] Boot to Windows from Steam'; echo; read -r -p 'Invio per chiudere' _
+  - id: default-deck-session
+    title: Set Default Deck Login Mode
+    description: Change whether your Deck/HTPC logs start in Game Mode or Desktop
+    status_script: cat /tmp/moissanite-tuner-demo/default-deck-session 2>/dev/null || echo set-default-desktop
+    options:
+    - id: set-to-game-mode
+      label: Set to Game Mode
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo set-to-game-mode > /tmp/moissanite-tuner-demo/default-deck-session; echo ''[prova] Set Default Deck Login Mode: Set to Game Mode''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: set-default-desktop
+      label: Set to Desktop Mode
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo set-default-desktop > /tmp/moissanite-tuner-demo/default-deck-session; echo ''[prova] Set Default Deck Login Mode: Set to Desktop Mode''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: configure-opengamepadui
+    title: Toggle OpenGamepadUI overlay
+    description: Enable or disable the OpenGamepadUI overlay in Game Mode.
+    status_script: cat /tmp/moissanite-tuner-demo/configure-opengamepadui 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable OpenGamepadUI Overlay
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/configure-opengamepadui; echo ''[prova] Toggle OpenGamepadUI overlay: Enable OpenGamepadUI Overlay''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable OpenGamepadUI Overlay
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/configure-opengamepadui; echo ''[prova] Toggle OpenGamepadUI overlay: Disable OpenGamepadUI Overlay''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: htpc-auto-hdr
+    title: HTPC Auto-HDR Switching
+    description: Enable Automatic HDR Switching on your HTPC
+    status_script: cat /tmp/moissanite-tuner-demo/htpc-auto-hdr 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/htpc-auto-hdr; echo ''[prova] HTPC Auto-HDR Switching: Enable''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/htpc-auto-hdr; echo ''[prova] HTPC Auto-HDR Switching: Disable''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: steam-icons
+    title: Clean Steam desktop icons automatically
+    description: Enable a login script to remove icons generated by Steam from your desktop — useful when installing games via Game Mode.
+    status_script: cat /tmp/moissanite-tuner-demo/steam-icons 2>/dev/null || echo disable
+    options:
+    - id: remove
+      label: One-Time Removal
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo remove > /tmp/moissanite-tuner-demo/steam-icons; echo ''[prova] Clean Steam desktop icons automatically: One-Time Removal''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: enable
+      label: Enable Auto-Cleanup
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/steam-icons; echo ''[prova] Clean Steam desktop icons automatically: Enable Auto-Cleanup''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Auto-Cleanup
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/steam-icons; echo ''[prova] Clean Steam desktop icons automatically: Disable Auto-Cleanup''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: snapper
+    title: Configure btrfs snapshots
+    description: Manage Snapper snapshots for «/var/home».
+    status_script: cat /tmp/moissanite-tuner-demo/snapper 2>/dev/null || echo btrfs-assistant
+    options:
+    - id: enable
+      label: Enable Automatic Snapshots
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/snapper; echo ''[prova] Configure btrfs snapshots: Enable Automatic Snapshots''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Automatic Snapshots
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/snapper; echo ''[prova] Configure btrfs snapshots: Disable Automatic Snapshots''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: wipe
+      label: Disable and Wipe Automatic Snapshots
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo wipe > /tmp/moissanite-tuner-demo/snapper; echo ''[prova] Configure btrfs snapshots: Disable and Wipe Automatic Snapshots''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: btrfs-assistant
+      label: Open Btrfs Assistant
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo btrfs-assistant > /tmp/moissanite-tuner-demo/snapper; echo ''[prova] Configure btrfs snapshots: Open Btrfs Assistant''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: watchdog
+    title: Disable watchdog recovery mechanisms
+    description: Toggle persistent software/hardware watch mechanisms for recovery under some failure conditions.
+    status_script: cat /tmp/moissanite-tuner-demo/watchdog 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Watchdog Recovery
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/watchdog; echo ''[prova] Disable watchdog recovery mechanisms: Enable Watchdog Recovery''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Watchdog Recovery
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/watchdog; echo ''[prova] Disable watchdog recovery mechanisms: Disable Watchdog Recovery''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: global-dlss
+    title: Enable globally upgrading DLSS
+    description: Toggle automated version upgrades for upscaling. Requires a custom edition of Proton with this feature (e.g. Proton-GE, Proton-EM).
+    options:
+    - id: enable
+      label: Enable Autoupgrading DLSS
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/global-dlss; echo ''[prova] Enable globally upgrading DLSS: Enable Autoupgrading DLSS''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Autoupgrading DLSS
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/global-dlss; echo ''[prova] Enable globally upgrading DLSS: Disable Autoupgrading DLSS''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: global-fsr4-rdna3
+    title: Enable globally upgrading FSR3.1+ to FSR4 — for RDNA3 graphics cards
+    description: Toggle upscaling autoupgrades, specific to the RDNA3 architecture (e.g. 7000 series). Requires a custom edition of Proton with this feature.
+    options:
+    - id: enable
+      label: Enable Autoupgrading FSR (RDNA3)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/global-fsr4-rdna3; echo ''[prova] Enable globally upgrading FSR3.1+ to FSR4 — for RDNA3 graphics cards: Enable Autoupgrading FSR (RDNA3)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Autoupgrading FSR (RDNA3)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/global-fsr4-rdna3; echo ''[prova] Enable globally upgrading FSR3.1+ to FSR4 — for RDNA3 graphics cards: Disable Autoupgrading FSR (RDNA3)''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: global-fsr4
+    title: Enable globally upgrading FSR3.1+ to FSR4 — for RDNA4 graphics cards
+    description: Toggle automated version upgrades for upscaling. Requires Proton 10 or above, Proton-GE 10-25+ or another edition with this feature.
+    options:
+    - id: enable
+      label: Enable Autoupgrading FSR
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/global-fsr4; echo ''[prova] Enable globally upgrading FSR3.1+ to FSR4 — for RDNA4 graphics cards: Enable Autoupgrading FSR''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Autoupgrading FSR
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/global-fsr4; echo ''[prova] Enable globally upgrading FSR3.1+ to FSR4 — for RDNA4 graphics cards: Disable Autoupgrading FSR''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: configure-amd-hdmi21
+    title: Enable HDMI 2.1 for AMD graphics cards
+    description: Set a kernel argument for booting AMD graphics with additional functionality. Currently, this may induce flickering and/or signal instability to some displays.
+    status_script: cat /tmp/moissanite-tuner-demo/configure-amd-hdmi21 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable HDMI 2.1 for AMD Graphics Cards
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/configure-amd-hdmi21; echo ''[prova] Enable HDMI 2.1 for AMD graphics cards: Enable HDMI 2.1 for AMD Graphics Cards''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable HDMI 2.1 for AMD Graphics Cards
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/configure-amd-hdmi21; echo ''[prova] Enable HDMI 2.1 for AMD graphics cards: Disable HDMI 2.1 for AMD Graphics Cards''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: password-asterisks
+    title: Enable visible password asterisks in CLI
+    description: Toggle showing feedback for characters typed in «sudo» password prompts.
+    options:
+    - id: 'on'
+      label: Show Password Asterisks
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo on > /tmp/moissanite-tuner-demo/password-asterisks; echo ''[prova] Enable visible password asterisks in CLI: Show Password Asterisks''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: 'off'
+      label: Hide Password Asterisks
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo off > /tmp/moissanite-tuner-demo/password-asterisks; echo ''[prova] Enable visible password asterisks in CLI: Hide Password Asterisks''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: displaylink
+    title: Install support for DisplayLink
+    description: Manage DisplayLink support for laptop docks and USB display adapters.
+    status_script: cat /tmp/moissanite-tuner-demo/displaylink 2>/dev/null || echo uninstall
+    options:
+    - id: install
+      label: Install DisplayLink Support
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo install > /tmp/moissanite-tuner-demo/displaylink; echo ''[prova] Install support for DisplayLink: Install DisplayLink Support''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: uninstall
+      label: Uninstall DisplayLink Support
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo uninstall > /tmp/moissanite-tuner-demo/displaylink; echo ''[prova] Install support for DisplayLink: Uninstall DisplayLink Support''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: configure-beesd
+    title: Setup btrfs deduplication
+    description: Configure «beesd» for deduplication of btrfs file systems.
+    script: echo '[prova] Setup btrfs deduplication'; echo; read -r -p 'Invio per chiudere' _
+  - id: virtual-audio-channels
+    title: Setup separate virtual channels for audio
+    description: Create PipeWire sinks for separate ‘Game’, ‘Voice’, ‘Browser’, and ‘Music’ audio routing.
+    status_script: cat /tmp/moissanite-tuner-demo/virtual-audio-channels 2>/dev/null || echo remove
+    options:
+    - id: create
+      label: Add Virtual Channels
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo create > /tmp/moissanite-tuner-demo/virtual-audio-channels; echo ''[prova] Setup separate virtual channels for audio: Add Virtual Channels''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: remove
+      label: Remove Virtual Channels
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo remove > /tmp/moissanite-tuner-demo/virtual-audio-channels; echo ''[prova] Setup separate virtual channels for audio: Remove Virtual Channels''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: virtual-headphone-surround
+    title: Setup virtual headphone surround
+    description: Create PipeWire sink for 7.1 surround sound — virtualized for headphones through the Steam Audio HRTF.
+    status_script: cat /tmp/moissanite-tuner-demo/virtual-headphone-surround 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Add Virtual Headphone Surround
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/virtual-headphone-surround; echo ''[prova] Setup virtual headphone surround: Add Virtual Headphone Surround''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Remove Virtual Headphone Surround
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/virtual-headphone-surround; echo ''[prova] Setup virtual headphone surround: Remove Virtual Headphone Surround''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: ac3-surround
+    title: Setup Dolby Digital 5.1 (AC3) over HDMI
+    description: Encode all audio as AC3 for TVs and AV receivers that only accept stereo PCM over HDMI ARC/eARC.
+    status_script: cat /tmp/moissanite-tuner-demo/ac3-surround 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable AC3 5.1 Surround
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/ac3-surround; echo ''[prova] Setup Dolby Digital 5.1 (AC3) over HDMI: Enable AC3 5.1 Surround''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable AC3 5.1 Surround
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/ac3-surround; echo ''[prova] Setup Dolby Digital 5.1 (AC3) over HDMI: Disable AC3 5.1 Surround''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: virtualization
+    title: Setup virtualization
+    description: Manage host virtualization support for virt-manager.
+    options:
+    - id: virt-on
+      label: Enable Virtualization Support
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo virt-on > /tmp/moissanite-tuner-demo/virtualization; echo ''[prova] Setup virtualization: Enable Virtualization Support''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: virt-off
+      label: Disable Virtualization Support
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo virt-off > /tmp/moissanite-tuner-demo/virtualization; echo ''[prova] Setup virtualization: Disable Virtualization Support''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: automounting
+    title: Toggle automatically mounting disks
+    description: Manage automounting of labeled btrfs/ext4 partitions under «/run/media/system».
+    status_script: cat /tmp/moissanite-tuner-demo/automounting 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Automount
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/automounting; echo ''[prova] Toggle automatically mounting disks: Enable Automount''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Automount
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/automounting; echo ''[prova] Toggle automatically mounting disks: Disable Automount''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: restore-input-remapper
+    title: Toggle Input Remapper
+    description: Manage Input Remapper, or make its launcher visible in non-desktop images.
+    status_script: cat /tmp/moissanite-tuner-demo/restore-input-remapper 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Input Remapper
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/restore-input-remapper; echo ''[prova] Toggle Input Remapper: Enable Input Remapper''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Input Remapper
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/restore-input-remapper; echo ''[prova] Toggle Input Remapper: Disable Input Remapper''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: steamos-automount
+    title: Toggle SteamOS disk automounting
+    description: Manage mounting rules sourced from SteamOS — useful for stopping NTFS partitions from getting mounted automatically.
+    status_script: cat /tmp/moissanite-tuner-demo/steamos-automount 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable SteamOS Automounting
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/steamos-automount; echo ''[prova] Toggle SteamOS disk automounting: Enable SteamOS Automounting''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable SteamOS Automounting
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/steamos-automount; echo ''[prova] Toggle SteamOS disk automounting: Disable SteamOS Automounting''; echo; read -r -p ''Invio per chiudere'' _'
+- title: Troubleshoot
+  description: Tools and resources for diagnosing and fixing issues
+  actions:
+  - id: get-logs
+    title: Collect system logs
+    description: Gather system records and information into a shareable web page report.
+    script: echo '[prova] Collect system logs'; echo; read -r -p 'Invio per chiudere' _
+  - id: rollback-bazzite
+    title: Rollback to the prior Bazzite deployment
+    description: Revert the ‘current deployment’ back to the former one. May be useful if the booted image has an issue.
+    script: echo '[prova] Rollback to the prior Bazzite deployment'; echo; read -r -p 'Invio per chiudere' _
+  - id: update-nvidia-runtime
+    title: Update Flatpak libraries for NVIDIA
+    description: Manually match the Flatpak runtime with the driver version in your system image. This is usually handled automatically in background updates.
+    script: echo '[prova] Update Flatpak libraries for NVIDIA'; echo; read -r -p 'Invio per chiudere' _
+  - id: save-panics
+    title: Enable saving kernel panics
+    description: Toggle the «ramoops» panic logger to keep system crash records on reboot.
+    status_script: cat /tmp/moissanite-tuner-demo/save-panics 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable Logging with «ramoops»
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/save-panics; echo ''[prova] Enable saving kernel panics: Enable Logging with «ramoops»''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Logging with «ramoops»
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/save-panics; echo ''[prova] Enable saving kernel panics: Disable Logging with «ramoops»''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: fix-proton-hang
+    title: Terminate all Wine/Proton processes
+    description: Send «kill» signal to processes pertaining to Wine/Proton. May be useful if a task seems to be stuck.
+    script: echo '[prova] Terminate all Wine/Proton processes'; echo; read -r -p 'Invio per chiudere' _
+  - id: fix-reset-steam
+    title: Reset Steam installation
+    description: Remove local Steam files and reacquire them fresh from Valve servers. Will not delete game or save files!
+    script: echo '[prova] Reset Steam installation'; echo; read -r -p 'Invio per chiudere' _
+  - id: restart-pipewire
+    title: Restart PipeWire service
+    description: Restart the user service for audio, video sharing, and MIDI device connections.
+    script: echo '[prova] Restart PipeWire service'; echo; read -r -p 'Invio per chiudere' _
+  - id: bluetooth-headset-mic
+    title: Disable microphone in Bluetooth headsets
+    description: Toggle microphone profile to ensure certain Bluetooth devices maintain full playback quality.
+    status_script: cat /tmp/moissanite-tuner-demo/bluetooth-headset-mic 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Disable Microphone Profile
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/bluetooth-headset-mic; echo ''[prova] Disable microphone in Bluetooth headsets: Disable Microphone Profile''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Enable Microphone Profile
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/bluetooth-headset-mic; echo ''[prova] Disable microphone in Bluetooth headsets: Enable Microphone Profile''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: cec-mode
+    title: Change CEC mode
+    description: Change the HDMI-CEC back-end path. Routing through the dedicated GPU should be more reliable for home theater PCs, while routing natively could be preferred in handhelds and is known to cause sleep/wake issues in some HTPC configurations.
+    status_script: cat /tmp/moissanite-tuner-demo/cec-mode 2>/dev/null || echo native
+    options:
+    - id: dgpu
+      label: Route through dGPU (HTPC)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo dgpu > /tmp/moissanite-tuner-demo/cec-mode; echo ''[prova] Change CEC mode: Route through dGPU (HTPC)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: native
+      label: Route Natively (Handhelds)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo native > /tmp/moissanite-tuner-demo/cec-mode; echo ''[prova] Change CEC mode: Route Natively (Handhelds)''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: inputplumber
+    title: Toggle InputPlumber
+    description: Useful for duplicate controller input on desktop/HTPC systems.
+    status_script: cat /tmp/moissanite-tuner-demo/inputplumber 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable InputPlumber
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/inputplumber; echo ''[prova] Toggle InputPlumber: Enable InputPlumber''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable InputPlumber
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/inputplumber; echo ''[prova] Toggle InputPlumber: Disable InputPlumber''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: intel-i915-sleep-fix
+    title: Configure power saving for Intel HD Graphics
+    description: Manage the «i915.enable_dc» power-saving setting for older i915 Intel GPUs with suspend issues.
+    status_script: cat /tmp/moissanite-tuner-demo/intel-i915-sleep-fix 2>/dev/null || echo unset
+    options:
+    - id: auto
+      label: Set to Auto (i915.enable_dc=-1)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo auto > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Set to Auto (i915.enable_dc=-1)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable Power Saving (i915.enable_dc=0)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Disable Power Saving (i915.enable_dc=0)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: level-1
+      label: Set to Level 1 (i915.enable_dc=1)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo level-1 > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Set to Level 1 (i915.enable_dc=1)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: level-2
+      label: Set to Level 2 (i915.enable_dc=2)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo level-2 > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Set to Level 2 (i915.enable_dc=2)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: level-3
+      label: Set to Level 3 (i915.enable_dc=3)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo level-3 > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Set to Level 3 (i915.enable_dc=3)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: level-4
+      label: Set to Level 4 (i915.enable_dc=4)
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo level-4 > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Set to Level 4 (i915.enable_dc=4)''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: unset
+      label: Unset Parameter
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo unset > /tmp/moissanite-tuner-demo/intel-i915-sleep-fix; echo ''[prova] Configure power saving for Intel HD Graphics: Unset Parameter''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: benchmark
+    title: Run basic processor benchmark
+    description: Start a one-minute CPU performance assessment.
+    script: echo '[prova] Run basic processor benchmark'; echo; read -r -p 'Invio per chiudere' _
+  - id: reisub
+    title: Enable REISUB failure recovery
+    description: Toggle the ‘magic’ SysRq key and allow using the REISUB shortcut to force-reboot your computer slightly more safely. Not recommended, as it allows bypassing certain security features.
+    status_script: cat /tmp/moissanite-tuner-demo/reisub 2>/dev/null || echo disable
+    options:
+    - id: enable
+      label: Enable REISUB Recovery
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo enable > /tmp/moissanite-tuner-demo/reisub; echo ''[prova] Enable REISUB failure recovery: Enable REISUB Recovery''; echo; read -r -p ''Invio per chiudere'' _'
+    - id: disable
+      label: Disable REISUB Recovery
+      script: 'mkdir -p /tmp/moissanite-tuner-demo; echo disable > /tmp/moissanite-tuner-demo/reisub; echo ''[prova] Enable REISUB failure recovery: Disable REISUB Recovery''; echo; read -r -p ''Invio per chiudere'' _'
+  - id: regenerate-grub
+    title: Regenerate GRUB configuration file
+    description: Use the current parameters to generate a new GRUB configuration file. This will probe again for a Windows installation to appear as a boot option.
+    script: echo '[prova] Regenerate GRUB configuration file'; echo; read -r -p 'Invio per chiudere' _

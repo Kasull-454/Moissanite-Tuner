@@ -1,0 +1,9 @@
+# Il sorgente di yafti-gtk, tenuto qui solo come riferimento (GPL-3.0, non nostro)
+yafti-gtk/
+app/build/
+app/tuner
+app/moissanite-tuner
+app/vendor/
+*.tar.gz
+*.tar.xz
+*.rpm

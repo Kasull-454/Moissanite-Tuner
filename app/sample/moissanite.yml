@@ -1,0 +1,122 @@
+# Il config di Moissanite Tuner per Moissanite OS: le ricette di
+# /usr/share/ublue-os/just/60-custom.just (repo BlueBuild) e alcune di Aurora.
+# Gli script girano nel terminale e aspettano Invio prima di chiudersi; gli
+# status_script girano senza terminale e stampano una parola, confrontata con
+# l'id delle opzioni.
+screens:
+  - title: "Prestazioni"
+    description: "Scheduler, GPU e consumi"
+    actions:
+      - id: "scx"
+        title: "Scheduler della CPU"
+        description: "Gli scheduler sched-ext di CachyOS. LAVD per giocare e per i portatili, BPFLand per l'uso al desktop, Rusty e Flash per i carichi pesanti. Off torna a quello del kernel."
+        status_script: "ujust scx status"
+        options:
+          - id: "off"
+            label: "Off (scheduler del kernel)"
+            script: 'ujust scx off; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "lavd"
+            label: "LAVD (gioco, portatili)"
+            script: 'ujust scx lavd; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "bpfland"
+            label: "BPFLand (desktop)"
+            script: 'ujust scx bpfland; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "rusty"
+            label: "Rusty (carichi pesanti)"
+            script: 'ujust scx rusty; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "flash"
+            label: "Flash (bassa latenza)"
+            script: 'ujust scx flash; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+      - id: "lact"
+        title: "LACT"
+        description: "Il servizio che serve a LACT per leggere e regolare le GPU (frequenze, ventole, consumi)."
+        status_script: "ujust lact status"
+        options:
+          - id: "enable"
+            label: "Attiva"
+            script: 'ujust lact enable; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "disable"
+            label: "Disattiva"
+            script: 'ujust lact disable; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+      - title: "Benchmark di un minuto"
+        description: "Mette sotto sforzo la CPU per un minuto (ricetta di Aurora)."
+        script: 'ujust benchmark; echo; read -r -p "Premi Invio per chiudere" _'
+
+  - title: "Aspetto"
+    description: "Chiyuki e Caelestia"
+    actions:
+      - id: "desktop-shell"
+        title: "Shell del desktop"
+        description: "Caelestia, la shell di Chiyuki, o Plasma con il suo pannello. Si può tornare indietro in ogni momento."
+        status_script: "ujust desktop-shell status"
+        options:
+          - id: "caelestia"
+            label: "Caelestia"
+            script: 'ujust desktop-shell caelestia; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "plasma"
+            label: "Plasma"
+            script: 'ujust desktop-shell plasma; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+
+  - title: "Hardware"
+    description: "Controller e periferiche"
+    actions:
+      - id: "input-group"
+        title: "Gruppo «input»"
+        description: "Serve a input-remapper e ad alcuni controller. Vale dal prossimo accesso alla sessione."
+        status_script: "ujust input-group status"
+        options:
+          - id: "add"
+            label: "Aggiungimi"
+            script: 'ujust input-group add; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "remove"
+            label: "Toglimi"
+            script: 'ujust input-group remove; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+      - title: "Informazioni sul BIOS"
+        description: "Versione e produttore del firmware (ricetta di Aurora)."
+        script: 'ujust bios-info; echo; read -r -p "Premi Invio per chiudere" _'
+      - title: "Riavvia nel BIOS/UEFI"
+        description: "Riavvia direttamente nelle impostazioni del firmware (ricetta di Aurora)."
+        script: "ujust bios"
+
+  - title: "Sistema"
+    description: "Immagine, aggiornamenti e manutenzione"
+    actions:
+      - id: "moissanite-rebase"
+        title: "Variante di Moissanite"
+        description: "Passa a un'altra immagine firmata. Serve un riavvio; quella di adesso resta per tornare indietro."
+        status_script: "ujust moissanite-rebase status"
+        options:
+          - id: "os"
+            label: "Moissanite OS"
+            script: 'ujust moissanite-rebase os; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "chiyuki"
+            label: "Moissanite Chiyuki"
+            script: 'ujust moissanite-rebase chiyuki; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+          - id: "kaname"
+            label: "Moissanite Kaname"
+            script: 'ujust moissanite-rebase kaname; s=$?; echo; read -r -p "Premi Invio per chiudere" _; exit $s'
+      - title: "Aggiorna tutto"
+        description: "Sistema, Flatpak e Homebrew in una volta (ricetta di Aurora)."
+        script: 'ujust update; echo; read -r -p "Premi Invio per chiudere" _'
+      - title: "Aggiornamenti automatici"
+        description: "Accende o spegne gli aggiornamenti in background (ricetta di Aurora)."
+        script: 'ujust toggle-updates; echo; read -r -p "Premi Invio per chiudere" _'
+      - title: "Pulisci il sistema"
+        description: "Toglie immagini, Flatpak e cache che non servono più (ricetta di Aurora)."
+        script: 'ujust clean-system; echo; read -r -p "Premi Invio per chiudere" _'
+      - title: "Torna a un'immagine precedente"
+        description: "L'assistente di Aurora per rollback e cambi di canale."
+        script: 'ujust rebase-helper; echo; read -r -p "Premi Invio per chiudere" _'
+
+  - title: "Risoluzione problemi"
+    description: "Log e controlli"
+    actions:
+      - title: "Log di questo avvio"
+        description: "Tutti i messaggi dall'ultimo avvio (ricetta di Aurora)."
+        script: "ujust logs-this-boot"
+      - title: "Log dell'avvio precedente"
+        description: "Utile dopo un blocco o un riavvio improvviso (ricetta di Aurora)."
+        script: "ujust logs-last-boot"
+      - title: "Controlla l'anti-cheat"
+        description: "Se il sistema regge Easy Anti-Cheat v2 (ricetta di Aurora)."
+        script: 'ujust check-anticheat; echo; read -r -p "Premi Invio per chiudere" _'
