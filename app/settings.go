@@ -7,7 +7,6 @@ package main
 import (
 	_ "embed"
 	"os"
-	"os/exec"
 	"slices"
 	"strings"
 	"sync"
@@ -48,13 +47,10 @@ func (a *App) scale() string {
 	return "m"
 }
 
-// writeScale sets the app's Scale in chiyukiappsrc, as kwriteconfig6 does
-// for KDE's files, and has libchiyuki read it again.
+// writeScalePref sets the app's Scale in chiyukiappsrc with libchiyuki's
+// kde.WritePref, which keeps the rest of the file and reads it again.
 func writeScalePref(s string) error {
-	err := exec.Command("kwriteconfig6", "--file", kde.PrefsFile, "--group", "App", "--group", appID,
-		"--key", "Scale", s).Run()
-	kde.Refresh()
-	return err
+	return kde.WritePref("App]["+appID, "Scale", s)
 }
 
 // homeShort writes a path in the home with ~.
