@@ -5,7 +5,7 @@ go 1.27.3
 tool github.com/egoist/mygo/cmd/mygo
 
 require (
-	github.com/Kasull-454/libchiyuki v0.2.0
+	github.com/Kasull-454/libchiyuki v0.5.2
 	github.com/ebitengine/purego v0.11.1
 	github.com/egoist/mygo v0.7.3
 	gopkg.in/yaml.v3 v3.0.1

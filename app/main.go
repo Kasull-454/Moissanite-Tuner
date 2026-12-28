@@ -1,24 +1,39 @@
 // Moissanite Tuner offers the system's tweaks and scripts, read from a
 // configuration in yafti's format, to run in a terminal or to switch on
 // and off. A game controller drives it as well as the mouse and the
-// keyboard. It shares SiC-tty's look.
+// keyboard. Its window is kiriGO's (libchiyuki), in Plasma's colors.
 package main
 
 import (
+	"context"
 	"flag"
 	"log"
+	"os"
+	"path/filepath"
 
 	"github.com/egoist/mygo"
-	"github.com/egoist/mygo/ui"
+
+	"github.com/Kasull-454/libchiyuki/kde"
 )
 
-// defaultConfig is where the system keeps the configuration, as Bazzite
+// systemConfig is where the system keeps the configuration, as Bazzite
 // keeps yafti's.
-const defaultConfig = "/usr/share/yafti/yafti.yml"
+const systemConfig = "/usr/share/yafti/yafti.yml"
+
+// defaultConfig is the configuration read without an argument: the user's
+// (~/.config/moissanite-tuner/yafti.yml) where there is one, else the
+// system's.
+func defaultConfig() string {
+	user := filepath.Join(filepath.Dir(stateFile()), "yafti.yml")
+	if _, err := os.Stat(user); err == nil {
+		return user
+	}
+	return systemConfig
+}
 
 func main() {
 	flag.Parse()
-	path := defaultConfig
+	path := defaultConfig()
 	if flag.NArg() > 0 {
 		path = flag.Arg(0)
 	}
@@ -28,32 +43,30 @@ func main() {
 	a := newApp(path)
 	mygo.App.WhenReady(func() {
 		a.startup = mygo.App.OpenAtLogin()
-		a.win = newWindow(mygo.WindowOptions{
+		w := a.k.NewWindow(mygo.WindowOptions{
 			Title:     "Moissanite Tuner",
-			Width:     920,
-			Height:    640,
-			MinWidth:  620,
+			Width:     980,
+			Height:    660,
+			MinWidth:  420,
 			MinHeight: 420,
 			StateKey:  "main",
-			Content:   ui.View(a.view),
 		})
-		a.square = a.win.IsMaximized() || a.win.IsFullScreen()
-		trackSquare(a.win, &a.square)
-		a.win.SetVibrancy(mygo.VibrancySidebar)
-		a.focused.Store(a.win.IsFocused())
-		a.win.OnFocus(func() {
+		// Redraw as Plasma's settings change: colors, style, the buttons.
+		kde.Watch(context.Background(), func(kde.Settings) { mygo.RunOnMain(a.invalidate) })
+		a.focused.Store(w.IsFocused())
+		w.OnFocus(func() {
 			a.focused.Store(true)
 			a.refreshStatuses()
-			a.win.Invalidate()
+			w.Invalidate()
 		})
-		a.win.OnBlur(func() { a.focused.Store(false) })
+		w.OnBlur(func() { a.focused.Store(false) })
 		a.refreshStatuses()
 		go a.pollPads()
 	})
 	mygo.App.OnSecondInstance(func([]string, string) {
-		if a.win != nil {
-			a.win.Show()
-			a.win.Focus()
+		if w := a.k.Window; w != nil {
+			w.Show()
+			w.Focus()
 		}
 	})
 	mygo.App.OnWindowAllClosed(func() { mygo.App.Quit() })

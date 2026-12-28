@@ -2,6 +2,14 @@ github.com/Kasull-454/libchiyuki v0.1.0 h1:W6cnwfk+46APXvlzGVnib+9JUuTygGOphcX4Q
 github.com/Kasull-454/libchiyuki v0.1.0/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
 github.com/Kasull-454/libchiyuki v0.2.0 h1:rJ/XiXytgHqdoLlfGTzJCGXRGsTtaQ1ns2NnmFW7mAA=
 github.com/Kasull-454/libchiyuki v0.2.0/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
+github.com/Kasull-454/libchiyuki v0.3.0 h1:S3K5MfWFHAUrG6M/oL/vR6BUeeh8/J2BAjzewvLZdRk=
+github.com/Kasull-454/libchiyuki v0.3.0/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
+github.com/Kasull-454/libchiyuki v0.4.0 h1:RE19OEuRMHp2f2hiBUkkMhbip7bP1bTc+acqR3pPRLU=
+github.com/Kasull-454/libchiyuki v0.4.0/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
+github.com/Kasull-454/libchiyuki v0.5.0 h1:y7pLWaYccF3bFn+qVfq+FVpq8MF1T1eVfTKhmECM7W8=
+github.com/Kasull-454/libchiyuki v0.5.0/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
+github.com/Kasull-454/libchiyuki v0.5.2 h1:5SUVlnGQI9QYVWNhovPXhFd4G8uhkQkq7P4hMwzU7zQ=
+github.com/Kasull-454/libchiyuki v0.5.2/go.mod h1:X6NMhE1Zq0zWhnb7/lM5WAIMzbbSlcutXJpHnFdSlqc=
 github.com/ebitengine/purego v0.11.1 h1:2zpWRSQNVKN4eKsKO9eM1ILDgWfYMY9GwqRmK6XeQ/0=
 github.com/ebitengine/purego v0.11.1/go.mod h1:DCHPP08djqhNSoTfImcnHYQRZmd0qhakvrozqaEYhGQ=
 github.com/egoist/mygo v0.7.3 h1:Jch8vV8ZzlHHr6hABg+aOx9nFbdjZ2oD/abY5Cf5/0I=

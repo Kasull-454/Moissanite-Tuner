@@ -4,6 +4,10 @@
 `ujust` e gli script del sistema: si sfogliano per categoria, si cercano, e si lanciano nel
 terminale o si accendono e spengono. Si usa con mouse, tastiera o **controller**.
 
+È costruita con [MyGO](https://github.com/egoist/mygo) e con
+[libchiyuki](https://github.com/Kasull-454/libchiyuki) e kiriGO, le sue estensioni per la piena
+compatibilità con KDE Plasma.
+
 > [!WARNING]
 > **AI slop, per uso personale.** Il codice l'ha scritto quasi tutto un modello di intelligenza
 > artificiale, seguendo le mie indicazioni. L'app è fatta per il mio PC (Fedora, KDE Plasma 6), è
@@ -22,9 +26,15 @@ terminale o si accendono e spengono. Si usa con mouse, tastiera o **controller**
 - **Controller** (Xbox, PlayStation, Nintendo, Steam Deck) letto con il plugin gamepad di MyGO,
   senza SDL: croce o stick per muoversi, A per scegliere, B per tornare indietro, LB/RB per le
   categorie, X per la ricerca, Y per l'avvio all'accesso. I simboli seguono il controller.
-- **Avvia all'accesso**, e una finestra Impostazioni con la dimensione dei pulsanti della finestra.
-- **Integrata in KDE Plasma** con [libchiyuki](https://github.com/Kasull-454/libchiyuki): pulsanti
-  della finestra nell'ordine e sui lati scelti in Impostazioni di sistema.
+- **Avvia all'accesso**, e una pagina Impostazioni con la dimensione dei pulsanti della finestra.
+- **Integrata in KDE Plasma** con libchiyuki e kiriGO:
+  - **libchiyuki** legge le impostazioni di Plasma e disegna i pulsanti della finestra
+    nell'ordine e sui lati scelti in Impostazioni di sistema, con la dimensione scelta in
+    `chiyukiappsrc`, condivisa con le altre app Chiyuki;
+  - **kiriGO** è il suo strato simil-Kirigami sopra l'interfaccia di MyGO: la finestra ha il
+    cassetto globale con le categorie e le pagine come un'app Kirigami, nei colori dello schema di
+    Plasma, con lo stile delle applicazioni (Breeze, Darkly o Aurora) e le icone del tema. Da
+    stretta, il cassetto si apre dal pulsante menu.
 
 ## Provarlo
 

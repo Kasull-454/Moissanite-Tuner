@@ -1,303 +1,291 @@
 package main
 
+// The window is kiriGO's (libchiyuki/kirigo): a Kirigami-like application
+// window with the categories in its global drawer, then Impostazioni and
+// Informazioni, and one page at a time, in Plasma's colors and style.
+
 import (
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/egoist/mygo/ui"
+
+	"github.com/Kasull-454/libchiyuki/kirigo"
 )
 
+const dlgW = 440
+
+// Sections the drawer shows besides the categories.
 const (
-	navW   = 220
-	footH  = 40
-	dlgW   = 420
-	cardPd = 12
+	secScreen   = ""
+	secSettings = "settings"
+	secAbout    = "about"
 )
 
-func (a *App) view(c *ui.Context) {
-	pal := paletteFor(c)
-	c.SetTheme(themed(c, pal))
+// screenIcons are the drawer's icons for the categories, in turn, where
+// the configuration names none.
+var screenIcons = []string{
+	"preferences-system", "applications-games", "preferences-desktop-theme",
+	"preferences-desktop-peripherals", "system-software-update", "tools-report-bug",
+	"applications-utilities", "preferences-other",
+}
+
+// setupKirigo fills the kiriGO app's drawer and page with what the app
+// shows now; the view calls it before every frame.
+func (a *App) setupKirigo() {
+	k := &a.k
+	searching := strings.TrimSpace(a.query) != ""
+	k.Drawer = k.Drawer[:0]
+	for i, s := range a.cfg.Screens {
+		icon := s.Icon
+		if icon == "" {
+			icon = screenIcons[i%len(screenIcons)]
+		}
+		k.Drawer = append(k.Drawer, kirigo.Action{
+			Text: s.Title, Icon: icon,
+			Checked: a.section == secScreen && i == a.tab && !searching,
+			Do:      func() { a.section, a.query = secScreen, ""; a.selectTab(i); a.setupKirigo() },
+		})
+	}
+	k.Drawer = append(k.Drawer,
+		kirigo.Action{Text: "Impostazioni", Icon: "configure", Checked: a.section == secSettings,
+			Do: func() { a.section = secSettings; a.setupKirigo() }},
+		kirigo.Action{Text: "Informazioni", Icon: "help-about", Checked: a.section == secAbout,
+			Do: func() { a.section = secAbout; a.setupKirigo() }},
+	)
+
+	var pg *kirigo.Page
+	switch a.section {
+	case secSettings:
+		pg = &a.settingsPg
+		pg.Title, pg.Key, pg.Content = "Impostazioni", "settings", a.settingsPage
+	case secAbout:
+		pg = &a.aboutPg
+		pg.Title, pg.Key, pg.Content = "Informazioni", "about", a.aboutPage
+	default:
+		pg = &a.mainPg
+		pg.Content = a.mainPage
+		pg.Actions = []kirigo.Action{{Text: "Ricontrolla gli stati", Icon: "view-refresh", Do: a.refreshStatuses}}
+		switch {
+		case searching:
+			pg.Title, pg.Key = "Risultati per “"+strings.TrimSpace(a.query)+"”", "search"
+		case a.tab < len(a.cfg.Screens):
+			pg.Title, pg.Key = a.cfg.Screens[a.tab].Title, "screen-"+strconv.Itoa(a.tab)
+		default:
+			pg.Title, pg.Key = "Moissanite Tuner", "empty"
+		}
+	}
+	if k.Pages.Top() != pg || k.Pages.Depth() != 1 {
+		k.Pages.ReplaceAll(pg)
+	}
+}
+
+// frame runs before every frame, as kiriGO's App.Frame: the cursor follows
+// the search, the drawer and the page follow what the app shows, and a
+// toast shows.
+func (a *App) frame(c *ui.Context) {
 	a.syncQuery()
+	a.setupKirigo()
 	if a.toast != "" {
 		c.Toast(a.toast)
 		a.toast = ""
 	}
-	win := windowBody(c, pal, !a.square)
-	win.Children(func() {
-		a.header(c, pal)
-		ui.Row(c).Grow(1).MinHeight(0).Children(func() {
-			if a.err != "" {
-				ui.Column(c).Grow(1).Center().Gap(8).Padding(24).Children(func() {
-					ui.Icon(c, warningIcon).Size(20, 20).TextColor(pal.Attention)
-					ui.Text(c, "Non riesco a leggere la configurazione").FontSize(14).FontWeight(600).TextColor(pal.Text)
-					ui.Text(c, a.err).FontSize(12).TextColor(pal.TextMuted).Wrap()
-				})
-				return
-			}
-			a.nav(c, pal)
-			a.actions(c, pal)
-		})
-		a.footer(c, pal)
-	})
-	a.dialog(c, pal)
+}
+
+// overlay is what goes over the whole window, kiriGO's App.Overlay: the
+// dialog of the action open.
+func (a *App) overlay(c *ui.Context) {
+	pc := &kirigo.PageContext{App: &a.k, Palette: a.k.Palette(), Style: a.k.CurrentStyle()}
+	a.dialog(c, pc)
+}
+
+// view is the window's view, kiriGO's; tests draw it.
+func (a *App) view(c *ui.Context) { a.k.View(c) }
+
+// mainPage is a category's actions, or the search's results, with the
+// dialog of the action open.
+func (a *App) mainPage(c *ui.Context, pc *kirigo.PageContext) {
+	p := pc.Palette
+	if a.err != "" {
+		kirigo.PlaceholderMessage(c, pc, "dialog-error", "Non riesco a leggere la configurazione", a.err)
+		return
+	}
+	ph := "Cerca in tutte le categorie"
+	if a.pad {
+		ph = a.family.glyph(cmdSearch) + "  " + ph
+	}
+	ui.SearchField(c, &a.query).Ref(&a.search).Placeholder(ph).FillWidth()
+	if a.pad {
+		a.padLegend(c, pc, true)
+	}
+	if d := a.screenDescription(); d != "" {
+		ui.Text(c, d).TextColor(p.MutedText)
+	}
+	list := a.shown()
+	a.cursor = min(a.cursor, max(len(list)-1, 0))
+	if len(list) == 0 {
+		kirigo.PlaceholderMessage(c, pc, "edit-find", "Nessuna azione", "Nessuna voce corrisponde alla ricerca.")
+	}
+	for i, act := range list {
+		a.actionCard(c, pc, i, act)
+	}
 	a.reveal = false
 }
 
-// windowBody fills the window with the card's color, rounded as SiC-tty's
-// where the view draws the window's shape.
-func windowBody(c *ui.Context, pal *palette, rounded bool) ui.Element {
-	win := ui.Column(c).Fill().Background(pal.Card)
-	if roundsWindows() && rounded {
-		c.Root().Background(ui.Transparent)
-		win.Radius(cardRadius).Clip()
-	} else {
-		c.Root().Background(pal.Card)
+func (a *App) screenDescription() string {
+	if strings.TrimSpace(a.query) == "" && a.tab < len(a.cfg.Screens) {
+		return a.cfg.Screens[a.tab].Description
 	}
-	return win
+	return ""
 }
 
-func (a *App) header(c *ui.Context, pal *palette) {
-	bar := a.bar(pal, a.win)
-	ui.Row(c).Height(headerH).Shrink(0).AlignItems(ui.Center).Padding(0, bar.RightPad(10), 0, bar.LeftPad(headerLead)).Gap(10).DragWindow().Children(func() {
-		bar.Left(c)
-		ui.Icon(c, gemIcon).Size(18, 18).TextColor(pal.Accent).Shrink(0)
-		ui.Text(c, "Moissanite Tuner").FontSize(14).FontWeight(650).TextColor(pal.Text).SingleLine().Shrink(0)
-		ui.Text(c, "Regolazioni e script del sistema").FontSize(12).TextColor(pal.TextMuted).SingleLine().Shrink(1).MinWidth(0).Ellipsis("…")
-		ui.Spacer(c)
-		ph := "Cerca"
-		if a.pad {
-			ph = a.family.glyph(cmdSearch) + "  Cerca"
-		}
-		ui.SearchField(c, &a.query).Ref(&a.search).Placeholder(ph).Width(240).Shrink(1).MinWidth(120)
-		if quietIconButton(c, "settings", settingsIcon, "Impostazioni", pal).Tooltip("Impostazioni").Clicked() {
-			a.openSettings()
-		}
-		bar.Right(c)
-	})
-}
-
-// nav is the categories, the screens of the configuration.
-func (a *App) nav(c *ui.Context, pal *palette) {
-	searching := strings.TrimSpace(a.query) != ""
-	ui.Scroll(c.Key("nav")).Width(navW).Shrink(0).AlignSelf(ui.Stretch).Padding(4, 10, 12, 14).Children(func() {
-		ui.Row(c).AlignItems(ui.Center).Margin(4, 0, 6, 4).Children(func() {
-			ui.Text(c, "Categorie").FontSize(12).FontWeight(600).TextColor(pal.TextMuted)
-			ui.Spacer(c)
-			if a.pad && !searching {
-				padChip(c, pal, a.family.glyph(cmdPrevTab))
-				padChip(c, pal, a.family.glyph(cmdNextTab)).Margin(0, 0, 0, 4)
-			}
-		})
-		for i, s := range a.cfg.Screens {
-			sel := i == a.tab && !searching
-			row := ui.ButtonBase(c.Key("tab-"+strconv.Itoa(i))).Row().AlignItems(ui.Center).Padding(8, 10).Radius(10).
-				Label(s.Title).Cursor(ui.CursorPointer)
-			switch {
-			case sel:
-				chosen(row.Background(pal.RowSelected), pal)
-			case row.Hovered():
-				row.Background(pal.RowHover)
-			}
-			row.Children(func() {
-				col := pal.Text
-				if !sel {
-					col = pal.TextMuted
-				}
-				ui.Text(c, s.Title).FontSize(13).FontWeight(500).TextColor(col).SingleLine().Grow(1).MinWidth(0).Ellipsis("…")
-				ui.Text(c, strconv.Itoa(len(s.Actions))).FontSize(11).TextColor(pal.TextFaint)
-			})
-			if row.Clicked() {
-				a.query = ""
-				a.selectTab(i)
-			}
-		}
-	})
-}
-
-// actions is the list of the category's actions, or the search's results.
-func (a *App) actions(c *ui.Context, pal *palette) {
-	list := a.shown()
-	a.cursor = min(a.cursor, max(len(list)-1, 0))
-	paned(ui.Column(c).Grow(1).MinWidth(0).AlignSelf(ui.Stretch).Margin(0, cardGap, 0, 0).Radius(cardRadius-2).Background(pal.Popover), pal).Clip().Children(func() {
-		title := ""
-		if strings.TrimSpace(a.query) != "" {
-			title = "Risultati per “" + strings.TrimSpace(a.query) + "”"
-		} else if a.tab < len(a.cfg.Screens) {
-			title = a.cfg.Screens[a.tab].Title
-		}
-		ui.Text(c, title).FontSize(15).FontWeight(650).TextColor(pal.Text).Margin(14, 16, 4, 16)
-		if strings.TrimSpace(a.query) == "" && a.tab < len(a.cfg.Screens) && a.cfg.Screens[a.tab].Description != "" {
-			ui.Text(c, a.cfg.Screens[a.tab].Description).FontSize(12).TextColor(pal.TextMuted).Margin(0, 16, 2, 16)
-		}
-		if len(list) == 0 {
-			ui.Text(c, "Nessuna azione").FontSize(13).TextColor(pal.TextMuted).Margin(8, 16)
-			return
-		}
-		ui.Scroll(c.Key("list-"+strconv.Itoa(a.tab)+"-"+a.query)).Grow(1).Padding(8, 12, 12, 12).Gap(8).Children(func() {
-			for i, act := range list {
-				a.actionCard(c, pal, i, act)
-			}
-		})
-	})
-}
-
-func (a *App) actionCard(c *ui.Context, pal *palette, i int, act *action) {
+func (a *App) actionCard(c *ui.Context, pc *kirigo.PageContext, i int, act *action) {
+	p := pc.Palette
 	key := act.ID
 	if key == "" {
 		key = act.Title
 	}
 	cur := a.pad && i == a.cursor
-	b := ui.ButtonBase(c.Key("act-"+key)).Row().AlignItems(ui.Center).Gap(12).Padding(cardPd, 14).Radius(10).
-		Label(act.Title).Cursor(ui.CursorPointer)
-	bg := pal.Card
-	switch {
-	case cur:
-		bg = bg.Mix(pal.Accent, 0.12)
-	case b.Hovered():
-		bg = bg.Mix(pal.Text, 0.03)
-	}
-	raised(b.Background(b.AnimateColor("bg", bg, ui.Animation{Duration: 90 * time.Millisecond})), pal)
-	if cur {
-		// A ring of the accent around the card, over its edge.
-		b.Shadow(0, 0, 0, 2, pal.Accent)
-		if a.reveal {
-			b.ScrollIntoView()
-		}
-	}
-	b.Children(func() {
-		ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
-			ui.Text(c, act.Title).FontSize(13.5).FontWeight(600).TextColor(pal.Text)
-			if act.Description != "" {
-				ui.Text(c, act.Description).FontSize(12).TextColor(pal.TextMuted).Wrap()
+	card := kirigo.Card(c.Key("act-"+key), pc, func() {
+		ui.Row(c).Gap(12).AlignItems(ui.Center).Children(func() {
+			ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
+				ui.Text(c, act.Title).Bold().TextColor(p.ViewText)
+				if act.Description != "" {
+					ui.Text(c, act.Description).FontSize(12.5).TextColor(p.MutedText).Wrap()
+				}
+			})
+			if act.StatusScript != "" && act.ID != "" {
+				st, ok := a.statuses[act.ID]
+				statusChip(c, pc, st, !ok)
+			}
+			if cur {
+				padChip(c, pc, a.family.glyph(cmdAccept))
+			} else if !act.managed() {
+				if svg := kirigo.Icon("utilities-terminal", 16); svg != nil {
+					ui.Icon(c, svg).Size(16, 16).TextColor(p.MutedText).Shrink(0)
+				}
 			}
 		})
-		if act.StatusScript != "" && act.ID != "" {
-			st, ok := a.statuses[act.ID]
-			statusChip(c, pal, st, !ok)
+	}).Label(act.Title).Cursor(ui.CursorPointer)
+	switch {
+	case cur:
+		card.Border(2, p.Accent)
+		if a.reveal {
+			card.ScrollIntoView()
 		}
-		if cur {
-			padChip(c, pal, a.family.glyph(cmdAccept))
-		} else if !act.managed() {
-			ui.Icon(c, terminalIcon).Size(15, 15).TextColor(pal.TextFaint).Shrink(0)
-		}
-	})
-	if b.Clicked() {
+	case card.Hovered():
+		card.Border(1, p.Accent.Alpha(0.6))
+	}
+	if card.Clicked() {
 		a.cursor = i
 		a.activate(act)
 	}
 }
 
 // statusChip is an action's status, as its status script tells it.
-func statusChip(c *ui.Context, pal *palette, st string, checking bool) {
-	text, col := st, pal.TextMuted
+func statusChip(c *ui.Context, pc *kirigo.PageContext, st string, checking bool) {
+	p := pc.Palette
+	text, col := st, p.MutedText
 	switch {
 	case checking:
 		text = "controllo…"
 	case st == "":
 		text = "sconosciuto"
 	case st == "timeout":
-		text, col = "tempo scaduto", pal.Attention
+		text, col = "tempo scaduto", p.Neutral
 	}
-	ui.Text(c, text).FontSize(11.5).FontWeight(500).TextColor(col).Padding(3, 8).Radius(6).Background(pal.Chip).SingleLine().Shrink(0)
+	ui.Text(c, text).FontSize(11.5).FontWeight(500).TextColor(col).Padding(3, 8).Radius(pc.Style.FrameRadius).
+		Background(p.Tint).SingleLine().Shrink(0)
 }
 
 // padChip is a pad button's symbol, as a key cap.
-func padChip(c *ui.Context, pal *palette, glyph string) ui.Element {
-	return ui.Text(c, glyph).FontSize(11).FontWeight(700).TextColor(pal.Text).Padding(1, 6).MinWidth(20).TextAlign(ui.Center).
-		Radius(6).Background(pal.Chip).Border(1, pal.Text.Alpha(0.14)).SingleLine().Shrink(0)
+func padChip(c *ui.Context, pc *kirigo.PageContext, glyph string) ui.Element {
+	p := pc.Palette
+	return ui.Text(c, glyph).FontSize(11).FontWeight(700).TextColor(p.ViewText).Padding(1, 6).MinWidth(20).TextAlign(ui.Center).
+		Radius(pc.Style.ButtonRadius).Background(p.Tint).Border(1, p.Separator).SingleLine().Shrink(0)
 }
 
-// footer is the pad's legend, while a pad drives the window, and the
-// switch that starts the app at login.
-func (a *App) footer(c *ui.Context, pal *palette) {
-	ui.Row(c).Height(footH).Shrink(0).AlignItems(ui.Center).Padding(0, 16).Gap(6).Children(func() {
-		if a.pad {
-			legend(c, pal, "↑↓", "Muovi")
-			legend(c, pal, a.family.glyph(cmdAccept), "Scegli")
-			legend(c, pal, a.family.glyph(cmdBack), "Indietro")
-			legend(c, pal, a.family.glyph(cmdPrevTab)+"/"+a.family.glyph(cmdNextTab), "Categorie")
+func legend(c *ui.Context, pc *kirigo.PageContext, glyph, what string) {
+	padChip(c, pc, glyph)
+	ui.Text(c, what).FontSize(12).TextColor(pc.Palette.MutedText).Margin(0, 10, 0, 2)
+}
+
+// padLegend is what the pad's buttons do, while a pad drives the window.
+func (a *App) padLegend(c *ui.Context, pc *kirigo.PageContext, page bool) {
+	f := a.family
+	ui.Row(c).AlignItems(ui.Center).Gap(6).Wrap().Children(func() {
+		legend(c, pc, "↑↓", "Muovi")
+		legend(c, pc, f.glyph(cmdAccept), "Scegli")
+		if !page {
+			legend(c, pc, f.glyph(cmdBack), "Chiudi")
+			return
 		}
-		ui.Spacer(c)
-		ui.Text(c, "Avvia all'accesso").FontSize(12).TextColor(pal.TextMuted)
-		on := a.startup
-		toggle(c, &on, pal)
-		if on != a.startup {
-			a.setStartup(on)
-		}
-		if a.pad {
-			padChip(c, pal, a.family.glyph(cmdStartup))
-		}
+		legend(c, pc, f.glyph(cmdBack), "Indietro")
+		legend(c, pc, f.glyph(cmdPrevTab)+"/"+f.glyph(cmdNextTab), "Categorie")
+		legend(c, pc, f.glyph(cmdStartup), "Avvio all'accesso")
 	})
 }
 
-func legend(c *ui.Context, pal *palette, glyph, what string) {
-	padChip(c, pal, glyph)
-	ui.Text(c, what).FontSize(12).TextColor(pal.TextMuted).Margin(0, 10, 0, 2)
-}
-
 // dialog is a managed action's options, the one its status matches marked.
-func (a *App) dialog(c *ui.Context, pal *palette) {
+func (a *App) dialog(c *ui.Context, pc *kirigo.PageContext) {
 	if a.dlg == nil {
 		return
 	}
+	p, st := pc.Palette, pc.Style
 	act := a.dlg
 	ui.DialogBase(c, &a.dlgOpen, func(backdrop, panel ui.Element) {
-		backdrop.Background(pal.Overlay)
-		floating(panel.Width(dlgW).Padding(20).Gap(12).Radius(cardRadius).Background(pal.Popover), pal)
-		ui.Text(c, act.Title).FontSize(16).FontWeight(650).TextColor(pal.Text)
+		backdrop.Background(ui.RGBA(0, 0, 0, 0.35))
+		panel.Width(dlgW).Padding(20).Gap(12).Radius(st.FrameRadius+4).Background(p.View).
+			Border(1, p.Separator).Shadow(0, 12, 32, 0, ui.RGBA(0, 0, 0, 0.3))
+		kirigo.Heading(c, pc, act.Title, 3)
 		if act.Description != "" {
-			ui.Text(c, act.Description).FontSize(12.5).TextColor(pal.TextMuted).Wrap()
+			ui.Text(c, act.Description).FontSize(12.5).TextColor(p.MutedText).Wrap()
 		}
 		if act.StatusScript != "" {
 			ui.Row(c).AlignItems(ui.Center).Gap(8).Children(func() {
-				ui.Text(c, "Stato").FontSize(12).TextColor(pal.TextMuted)
+				ui.Text(c, "Stato").FontSize(12).TextColor(p.MutedText)
 				if a.checking {
 					ui.Spinner(c).Size(12, 12)
 				}
-				statusChip(c, pal, a.status, a.checking)
+				statusChip(c, pc, a.status, a.checking)
 			})
 		}
 		ui.Column(c).Gap(6).Margin(4, 0, 0, 0).Children(func() {
 			for i, o := range act.Options {
-				a.optionButton(c, pal, i, o.Label, o.ID != "" && o.ID == a.status && !a.checking, func() { a.choose(o) })
+				a.optionButton(c, pc, i, o.Label, o.ID != "" && o.ID == a.status && !a.checking, func() { a.choose(o) })
 			}
-			a.optionButton(c, pal, len(act.Options), "Chiudi", false, a.closeDialog)
+			a.optionButton(c, pc, len(act.Options), "Chiudi", false, a.closeDialog)
 		})
 		if a.pad {
-			ui.Row(c).AlignItems(ui.Center).Gap(6).Margin(4, 0, 0, 0).Children(func() {
-				legend(c, pal, "↑↓", "Muovi")
-				legend(c, pal, a.family.glyph(cmdAccept), "Scegli")
-				legend(c, pal, a.family.glyph(cmdBack), "Chiudi")
-			})
+			a.padLegend(c, pc, false)
 		}
 	})
 }
 
 // optionButton is one of the dialog's buttons: the accent's for the
 // option the status matches, ringed where the pad's cursor is.
-func (a *App) optionButton(c *ui.Context, pal *palette, i int, label string, current bool, fn func()) {
-	b := ui.ButtonBase(c.Key("opt-"+strconv.Itoa(i))).Height(36).Padding(0, 14).Gap(8).Radius(8).AlignItems(ui.Center).
-		Label(label).Cursor(ui.CursorPointer)
-	bg, fg := pal.Control, pal.Text
+func (a *App) optionButton(c *ui.Context, pc *kirigo.PageContext, i int, label string, current bool, fn func()) {
+	p, st := pc.Palette, pc.Style
+	b := ui.ButtonBase(c.Key("opt-"+strconv.Itoa(i))).Height(36).Padding(0, 14).Gap(8).Radius(st.ButtonRadius).
+		AlignItems(ui.Center).Label(label).Cursor(ui.CursorPointer)
+	bg, fg := p.Button, p.ButtonText
 	if current {
-		bg, fg = pal.Accent, ui.Hex("#ffffff")
+		bg, fg = p.Accent, p.AccentText
 	}
 	if b.Hovered() {
-		bg = bg.Mix(pal.Text, 0.05)
+		bg = bg.Mix(p.Hover, 0.25)
 	}
-	face(b, pal, bg).TextColor(fg)
-	cur := a.pad && i == a.optCur
-	if cur {
-		b.Shadow(0, 0, 0, 2, pal.Accent.Mix(pal.Text, 0.35))
+	b.Background(bg).TextColor(fg).Border(1, p.Text.Alpha(st.Frame))
+	if a.pad && i == a.optCur {
+		b.Border(2, p.Accent.Mix(p.Text, 0.3))
 	}
 	b.Children(func() {
-		ui.Text(c, label).FontSize(13).FontWeight(500).SingleLine().Grow(1)
+		ui.Text(c, label).FontWeight(500).SingleLine().Grow(1)
 		if current {
 			ui.Text(c, "attuale").FontSize(11).TextColor(fg.Alpha(0.7))
 		}
-		if cur {
-			padChip(c, pal, a.family.glyph(cmdAccept))
+		if a.pad && i == a.optCur {
+			padChip(c, pc, a.family.glyph(cmdAccept))
 		}
 	})
 	if b.Clicked() {

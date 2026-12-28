@@ -7,7 +7,7 @@
   "icon": "assets/icons/icon.png",
   "linux": {
     "comment": "Regolazioni e script del sistema",
-    "categories": ["Settings", "System"],
+    "categories": ["System"],
     "webview": false,
     "command": "moissanite-tuner"
   }

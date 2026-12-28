@@ -87,7 +87,6 @@ func TestFamily(t *testing.T) {
 // by hand and its terminal recorded.
 func testApp(t *testing.T) (*App, func(), *[]string) {
 	t.Helper()
-	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	var mu sync.Mutex
 	var pending []func()
 	a := newApp("sample/yafti.yml")
@@ -196,12 +195,13 @@ func TestSnapshots(t *testing.T) {
 		t.Skip("SNAP_OUT not set")
 	}
 	a, drain, _ := testApp(t)
-	tt := ui.NewTester(a.view, 920, 640)
+	tt := ui.NewTester(a.view, 980, 660)
 	settle := func() {
 		for range 10 {
 			time.Sleep(30 * time.Millisecond)
 			drain()
 		}
+		tt.Frame()
 		tt.Advance(time.Second)
 		tt.Frame()
 	}
@@ -233,38 +233,60 @@ func TestSnapshots(t *testing.T) {
 	}
 }
 
-// TestSettings sets the window buttons' size in the settings window, and
-// draws it into $SNAP_OUT when set.
+// TestSettings opens Impostazioni from the drawer and sets the window
+// buttons' size, and draws it into $SNAP_OUT when set.
 func TestSettings(t *testing.T) {
 	a, _, _ := testApp(t)
-	st := ui.NewTester(a.settingsView, 860, 640)
-	st.SetDark(true)
-	if err := st.Click("Aspetto"); err != nil {
+	var wrote []string
+	a.writeScale = func(s string) error { wrote = append(wrote, s); return nil }
+	tt := ui.NewTester(a.view, 980, 660)
+	tt.SetDark(true)
+	tt.Frame()
+	if err := tt.Click("Impostazioni"); err != nil {
 		t.Fatal(err)
 	}
-	st.Frame()
-	if err := st.Click("XL"); err != nil {
+	tt.Frame()
+	if a.section != secSettings || a.k.Pages.Top() != &a.settingsPg {
+		t.Fatalf("section %q", a.section)
+	}
+	if err := tt.Click("XL"); err != nil {
 		t.Fatal(err)
 	}
-	st.Frame()
-	if a.st.WindowButtons != "xl" || a.controlScale() != 1.5 {
-		t.Fatalf("window buttons %q", a.st.WindowButtons)
+	tt.Frame()
+	if !slices.Equal(wrote, []string{"xl"}) {
+		t.Fatalf("wrote %v", wrote)
 	}
-	b := newApp("sample/yafti.yml")
-	if b.st.WindowButtons != "xl" {
-		t.Fatal("not saved")
+	// The pad goes back to the categories.
+	a.padCommand(cmdBack, familyXbox)
+	if a.section != secScreen || a.k.Pages.Top() != &a.mainPg {
+		t.Fatal("B from the settings")
+	}
+	if err := tt.Click("Gaming"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if a.tab != 1 || a.mainPg.Title != "Gaming" {
+		t.Fatalf("drawer: tab %d, title %q", a.tab, a.mainPg.Title)
 	}
 	if out := os.Getenv("SNAP_OUT"); out != "" {
-		st.Advance(time.Second)
-		st.Frame()
-		f, _ := os.Create(filepath.Join(out, "settings-appearance.png"))
-		png.Encode(f, st.Image())
-		f.Close()
-		tt := ui.NewTester(a.view, 920, 640)
-		tt.SetDark(true)
+		a.section = secSettings
+		for name, sec := range map[string]string{"settings": secSettings, "about": secAbout} {
+			a.section = sec
+			tt.Frame()
+			tt.Advance(time.Second)
+			tt.Frame()
+			f, _ := os.Create(filepath.Join(out, name+".png"))
+			png.Encode(f, tt.Image())
+			f.Close()
+		}
+		// Narrow: the drawer behind the menu button.
+		a.section = secScreen
+		tt.SetSize(460, 660)
+		tt.Frame()
 		tt.Advance(time.Second)
 		tt.Frame()
-		f, _ = os.Create(filepath.Join(out, "main-xl.png"))
+		tt.Frame()
+		f, _ := os.Create(filepath.Join(out, "narrow.png"))
 		png.Encode(f, tt.Image())
 		f.Close()
 	}
@@ -273,7 +295,6 @@ func TestSettings(t *testing.T) {
 // TestBazzite reads the sample made of Bazzite Portal's entries, and draws
 // some of it into $SNAP_OUT when set.
 func TestBazzite(t *testing.T) {
-	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	a := newApp("sample/bazzite.yml")
 	if a.err != "" {
 		t.Fatal(a.err)
@@ -292,7 +313,7 @@ func TestBazzite(t *testing.T) {
 	var mu sync.Mutex
 	var pending []func()
 	a.post = func(fn func()) { mu.Lock(); pending = append(pending, fn); mu.Unlock() }
-	tt := ui.NewTester(a.view, 920, 640)
+	tt := ui.NewTester(a.view, 980, 660)
 	tt.SetDark(true)
 	shot := func(name string) {
 		for range 20 {
@@ -305,6 +326,7 @@ func TestBazzite(t *testing.T) {
 				fn()
 			}
 		}
+		tt.Frame()
 		tt.Advance(time.Second)
 		tt.Frame()
 		f, _ := os.Create(filepath.Join(out, name+".png"))
@@ -326,4 +348,43 @@ func TestBazzite(t *testing.T) {
 	}
 	a.padCommand(cmdAccept, familyXbox)
 	shot("bazzite-dialog")
+}
+
+// TestSidebarLogo: the distribution's logo collapses the sidebar to its
+// icons and expands it; collapsed, its entries still take clicks.
+func TestSidebarLogo(t *testing.T) {
+	a, _, _ := testApp(t)
+	a.k.Sidebar.Collapsed = false
+	tt := ui.NewTester(a.view, 980, 660)
+	tt.Frame()
+	if err := tt.Click("Riduci la barra laterale"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if !a.k.Sidebar.Collapsed || !a.st.SidebarCollapsed {
+		t.Fatal("the logo did not collapse the sidebar")
+	}
+	if err := tt.Click("Aspetto"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if a.tab != 2 {
+		t.Fatalf("collapsed drawer: tab %d", a.tab)
+	}
+	if out := os.Getenv("SNAP_OUT"); out != "" {
+		tt.SetDark(true)
+		tt.Frame()
+		tt.Advance(time.Second)
+		tt.Frame()
+		f, _ := os.Create(filepath.Join(out, "collapsed.png"))
+		png.Encode(f, tt.Image())
+		f.Close()
+	}
+	if err := tt.Click("Estendi la barra laterale"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if a.k.Sidebar.Collapsed {
+		t.Fatal("the logo did not expand the sidebar")
+	}
 }

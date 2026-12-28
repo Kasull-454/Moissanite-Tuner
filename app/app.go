@@ -2,38 +2,32 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"time"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
-)
 
-type state struct {
-	WindowButtons string `json:"windowButtons,omitempty"`
-}
+	"github.com/Kasull-454/libchiyuki/kirigo"
+)
 
 // App is Moissanite Tuner.
 type App struct {
-	win     *mygo.Window
-	square  bool
+	// k is the window, kiriGO's; its pages are the app's.
+	k                           kirigo.App
+	mainPg, settingsPg, aboutPg kirigo.Page
+	// section is what the drawer shows: a category (secScreen), the
+	// settings or the about page.
+	section string
 	focused atomic.Bool
-
 	st      state
+
 	cfgPath string
 	cfg     *config
 	err     string // why the configuration could not be read
-
-	// the settings window
-	setWin    *mygo.Window
-	setSquare bool
-	setPage   string
-	setScroll map[string]*ui.ScrollState
 
 	tab       int
 	query     string
@@ -68,11 +62,32 @@ type App struct {
 	post func(func())
 	// run starts a script in a terminal; tests replace it.
 	run func(script string) error
+	// writeScale sets the window buttons' size in chiyukiappsrc; tests
+	// replace it.
+	writeScale func(scale string) error
 }
 
 func newApp(cfgPath string) *App {
-	a := &App{statuses: map[string]string{}, run: runInTerminal, cfgPath: cfgPath}
+	a := &App{statuses: map[string]string{}, run: runInTerminal, writeScale: writeScalePref, cfgPath: cfgPath}
 	a.load()
+	a.k.Title = "Moissanite Tuner"
+	a.k.AppID = appID
+	// The sidebar collapses to its icons from the distribution's logo, in
+	// its header, as StratoTanker's.
+	a.k.Sidebar = kirigo.Sidebar{
+		Collapsible: true, Collapsed: a.st.SidebarCollapsed,
+		LogoIcons: []string{osRelease().logo, "distributor-logo", "start-here-kde"}, LogoSize: 28,
+		Logo: kirigo.Icon("preferences-system", 22), Header: a.sidebarHeader,
+		OnToggle: func(collapsed bool) {
+			a.st.SidebarCollapsed = collapsed
+			a.save()
+			a.invalidate()
+		},
+	}
+	// Before every frame the drawer and the page follow what the app shows;
+	// after it, the dialog of the action open.
+	a.k.Frame = a.frame
+	a.k.Overlay = a.overlay
 	cfg, err := loadConfig(cfgPath)
 	if err != nil {
 		a.err = err.Error()
@@ -82,38 +97,9 @@ func newApp(cfgPath string) *App {
 	return a
 }
 
-func configDir() string {
-	d, err := os.UserConfigDir()
-	if err != nil {
-		d = filepath.Join(os.Getenv("HOME"), ".config")
-	}
-	return filepath.Join(d, "moissanite-tuner")
-}
-
-func (a *App) load() {
-	if data, err := os.ReadFile(filepath.Join(configDir(), "state.json")); err == nil {
-		_ = json.Unmarshal(data, &a.st)
-	}
-}
-
-func (a *App) save() {
-	_ = os.MkdirAll(configDir(), 0o755)
-	data, _ := json.MarshalIndent(a.st, "", " ")
-	_ = os.WriteFile(filepath.Join(configDir(), "state.json"), data, 0o644)
-}
-
-// changed saves the settings and redraws both windows.
-func (a *App) changed() {
-	a.save()
-	a.invalidate()
-}
-
 func (a *App) invalidate() {
-	if a.win != nil {
-		a.win.Invalidate()
-	}
-	if a.setWin != nil {
-		a.setWin.Invalidate()
+	if a.k.Window != nil {
+		a.k.Window.Invalidate()
 	}
 }
 
@@ -121,13 +107,8 @@ func (a *App) update(fn func()) {
 	switch {
 	case a.post != nil:
 		a.post(fn)
-	case a.win != nil:
-		a.win.Update(func() {
-			fn()
-			if a.setWin != nil {
-				a.setWin.Invalidate()
-			}
-		})
+	case a.k.Window != nil:
+		a.k.Window.Update(fn)
 	}
 }
 
@@ -155,6 +136,7 @@ func (a *App) shown() []*action {
 func (a *App) padCommand(c cmd, fam padFamily) {
 	a.pad, a.family = true, fam
 	a.dispatch(c)
+	a.setupKirigo()
 }
 
 // syncQuery puts the cursor back on the first result as the search changes.
@@ -169,6 +151,18 @@ func (a *App) dispatch(c cmd) {
 	a.syncQuery()
 	if a.dlgOpen {
 		a.dialogCommand(c)
+		return
+	}
+	if a.section != secScreen {
+		// In the settings and the about page the pad goes back to the
+		// categories: B, or a shoulder to the category it was on.
+		switch c {
+		case cmdBack, cmdPrevTab, cmdNextTab:
+			a.section = secScreen
+			a.reveal = true
+		case cmdStartup:
+			a.setStartup(!a.startup)
+		}
 		return
 	}
 	list := a.shown()
@@ -208,6 +202,11 @@ func (a *App) dispatch(c cmd) {
 		openSteamKeyboard()
 	case cmdStartup:
 		a.setStartup(!a.startup)
+		if a.startup {
+			a.toast = "Avvio all'accesso attivo"
+		} else {
+			a.toast = "Avvio all'accesso spento"
+		}
 	}
 }
 

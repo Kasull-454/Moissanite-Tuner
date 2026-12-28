@@ -17,7 +17,7 @@ go run . sample/yafti.yml
 |---|---|
 | Croce o stick sinistro ↑↓ | Muove il cursore; tenuto premuto, ripete |
 | A / ✕ | Sceglie |
-| B / ○ | Chiude il dialogo, o cancella la ricerca |
+| B / ○ | Chiude il dialogo, cancella la ricerca, o torna alle categorie dalle Impostazioni |
 | LB RB / L1 R1 | Categoria precedente / successiva |
 | X / □ | Va alla ricerca (in Gaming Mode apre la tastiera di Steam) |
 | Y / △ | Attiva o disattiva "Avvia all'accesso" |
@@ -30,14 +30,19 @@ go run . sample/yafti.yml
 
 ## Struttura
 
+- `view.go`: la finestra, di kiriGO (`libchiyuki/kirigo`). Nel cassetto le categorie del config, poi
+  Impostazioni e Informazioni; una pagina alla volta, con le schede delle azioni e il dialogo delle
+  opzioni. Colori, stile (Breeze, Darkly, Aurora) e icone sono quelli di Plasma.
+- `settings.go`: le pagine Impostazioni e Informazioni. La dimensione dei pulsanti della finestra si
+  scrive in `~/.config/chiyukiappsrc`, nel gruppo `[App][moissanite-tuner]`, come per le altre app
+  Chiyuki.
+- `sidebar.go`: l'intestazione della barra laterale, come in StratoTanker: il logo della distribuzione
+  (da `/etc/os-release`) la riduce alle icone e la riapre; la scelta resta in
+  `~/.config/moissanite-tuner/state.json`.
 - `pad.go`: dai pulsanti ai comandi (ripetizione, rilascio obbligatorio, simboli) e lettura dei pad.
 - `app.go`: navigazione, dialogo, script di stato (timeout di 3 s), terminale, avvio all'accesso.
-- `view.go`: l'interfaccia.
-- `config.go`: il `yafti.yml`.
-- `settings.go`: la finestra Impostazioni (Generale, Aspetto con la dimensione dei pulsanti della
-  finestra, Informazioni). Le impostazioni stanno in `~/.config/moissanite-tuner/state.json`.
-- `look.go`, `elevation.go`, `platform.go`, `corners_*.go`, `keepabove_*.go`, `icons.go`: copiati da
-  BlackBird Beauty.
+- `config.go`: il `yafti.yml`. In più di yafti accetta `icon:` per una categoria, un nome del tema
+  di icone per il cassetto.
 
 ## Test
 

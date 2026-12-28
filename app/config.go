@@ -17,9 +17,12 @@ type config struct {
 }
 
 type screen struct {
-	Title       string    `yaml:"title"`
-	Description string    `yaml:"description"`
-	Actions     []*action `yaml:"actions"`
+	Title       string `yaml:"title"`
+	Description string `yaml:"description"`
+	// Icon is the drawer's icon, a name of the icon theme; an extension of
+	// Moissanite Tuner, which yafti ignores.
+	Icon    string    `yaml:"icon"`
+	Actions []*action `yaml:"actions"`
 }
 
 type action struct {

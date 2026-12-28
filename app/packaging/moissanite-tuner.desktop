@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Moissanite Tuner
+GenericName=System tweaks and scripts
+GenericName[it]=Regolazioni del sistema
+Comment=Run the system's ujust recipes and scripts, or switch them on and off
+Comment[it]=Lancia le ricette ujust e gli script del sistema, o li accende e spegne
+Keywords=ujust;tweaks;scripts;settings;portal;yafti;gamepad;
+Keywords[it]=ujust;regolazioni;script;impostazioni;portale;yafti;controller;
+Exec=@APPDIR@/moissanite-tuner
+Icon=@APPDIR@/moissanite-tuner.png
+Terminal=false
+Categories=System;
+StartupNotify=true
+StartupWMClass=moissanite-tuner
