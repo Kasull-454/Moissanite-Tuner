@@ -40,6 +40,9 @@ func main() {
 	if !mygo.App.RequestSingleInstanceLock() {
 		return
 	}
+	// the app's group in chiyukiappsrc ([App][moissanite-tuner]) chooses
+	// from the first window: born opaque or see-through as it says
+	kde.SetAppID(appID)
 	a := newApp(path)
 	mygo.App.WhenReady(func() {
 		a.startup = mygo.App.OpenAtLogin()
