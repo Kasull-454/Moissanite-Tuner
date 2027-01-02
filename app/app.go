@@ -78,11 +78,7 @@ func newApp(cfgPath string) *App {
 		Collapsible: true, Collapsed: a.st.SidebarCollapsed,
 		LogoIcons: []string{osRelease().logo, "distributor-logo", "start-here-kde"}, LogoSize: 28,
 		Logo: kirigo.Icon("preferences-system", 22), Header: a.sidebarHeader,
-		OnToggle: func(collapsed bool) {
-			a.st.SidebarCollapsed = collapsed
-			a.save()
-			a.invalidate()
-		},
+		OnToggle: func(bool) { a.invalidate() }, // kiriGO keeps the choice, in chiyukiappsrc
 	}
 	// Before every frame the drawer and the page follow what the app shows;
 	// after it, the dialog of the action open.

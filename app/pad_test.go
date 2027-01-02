@@ -361,7 +361,7 @@ func TestSidebarLogo(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Frame()
-	if !a.k.Sidebar.Collapsed || !a.st.SidebarCollapsed {
+	if !a.k.Sidebar.Collapsed {
 		t.Fatal("the logo did not collapse the sidebar")
 	}
 	if err := tt.Click("Aspetto"); err != nil {

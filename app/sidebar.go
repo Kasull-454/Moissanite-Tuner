@@ -85,8 +85,10 @@ func (a *App) checkingStatuses() bool {
 	return false
 }
 
-// state is what the app keeps between runs: whether the sidebar is
-// collapsed. The window buttons' size is chiyukiappsrc's.
+// state is what the app kept between runs. SidebarCollapsed is only read
+// now, as where the sidebar starts until chiyukiappsrc has the choice:
+// kiriGO keeps it there ([App][moissanite-tuner] SidebarCollapsed), with
+// the window buttons' size.
 type state struct {
 	SidebarCollapsed bool `json:"sidebarCollapsed,omitempty"`
 }
@@ -103,13 +105,4 @@ func (a *App) load() {
 	if data, err := os.ReadFile(stateFile()); err == nil {
 		_ = json.Unmarshal(data, &a.st)
 	}
-}
-
-func (a *App) save() {
-	if a.post != nil { // tests keep the user's file as it is
-		return
-	}
-	_ = os.MkdirAll(filepath.Dir(stateFile()), 0o755)
-	data, _ := json.MarshalIndent(a.st, "", " ")
-	_ = os.WriteFile(stateFile(), data, 0o644)
 }
